@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacoepidemiology &amp; Pharmacovigilance Interactive Test</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --navy: #183153;
+      --blue: #245b92;
+      --teal: #147d7a;
+      --paper: #ffffff;
+      --canvas: #eef3f7;
+      --line: #d7e0e8;
+      --soft: #f6f8fb;
+      --correct: #157347;
+      --correct-bg: #eaf7ef;
+      --wrong: #b42318;
+      --wrong-bg: #fff0ee;
+      --warning: #9a6700;
+      --shadow: 0 16px 40px rgba(24, 49, 83, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(36, 91, 146, 0.12), transparent 32rem),
+        var(--canvas);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      box-shadow: 0 8px 20px rgba(36, 91, 146, 0.2);
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid rgba(215, 224, 232, 0.9);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .start-card {
+      max-width: 820px;
+      margin: 5vh auto 0;
+      padding: clamp(28px, 5vw, 58px);
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 10px 0 14px;
+      color: var(--navy);
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .lead {
+      max-width: 700px;
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .feature {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+
+    .feature span { color: var(--muted); font-size: 0.9rem; }
+
+    .field-label {
+      display: block;
+      margin: 24px 0 8px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #bdcad7;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .name-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(36, 91, 146, 0.12);
+    }
+
+    .primary, .secondary, .ghost, .danger {
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+    }
+
+    .primary {
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      box-shadow: 0 8px 18px rgba(36, 91, 146, 0.18);
+    }
+
+    .secondary {
+      color: var(--navy);
+      background: white;
+      border-color: var(--line);
+    }
+
+    .ghost {
+      color: var(--blue);
+      background: #edf4fb;
+    }
+
+    .danger {
+      color: white;
+      background: #b42318;
+    }
+
+    .start-actions { display: flex; gap: 12px; margin-top: 22px; }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-main { min-width: 0; }
+
+    .quiz-header {
+      position: sticky;
+      top: 12px;
+      z-index: 5;
+      margin-bottom: 16px;
+      padding: 15px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .candidate {
+      overflow: hidden;
+      color: var(--navy);
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .progress-copy { color: var(--muted); font-size: 0.92rem; }
+
+    .progress-track {
+      height: 8px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e7edf3;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      transition: width 0.25s ease;
+    }
+
+    .question-card { padding: clamp(22px, 4vw, 40px); }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .pill-section { color: var(--blue); background: #e9f2fb; }
+    .pill-number { color: var(--teal); background: #e8f6f5; }
+
+    .question-prompt {
+      margin: 0 0 24px;
+      color: var(--navy);
+      font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+      line-height: 1.45;
+    }
+
+    .statement-list {
+      display: grid;
+      gap: 9px;
+      margin: -5px 0 24px;
+      padding: 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      background: var(--soft);
+    }
+
+    .statement { display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
+    .statement strong { color: var(--teal); }
+
+    .choices { display: grid; gap: 11px; }
+
+    .choice {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      transition: border-color 0.16s, background 0.16s, transform 0.16s;
+    }
+
+    .choice:hover {
+      transform: translateY(-1px);
+      border-color: #8fb0cf;
+      background: #f9fbfd;
+    }
+
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .choice-key {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid #adc0d1;
+      border-radius: 9px;
+      color: var(--blue);
+      background: var(--soft);
+      font-weight: 800;
+    }
+
+    .choice.selected {
+      border-color: var(--blue);
+      background: #eef6fd;
+      box-shadow: 0 0 0 2px rgba(36, 91, 146, 0.08);
+    }
+
+    .choice.selected .choice-key {
+      color: white;
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .action-group { display: flex; gap: 10px; }
+
+    .navigator {
+      position: sticky;
+      top: 12px;
+      padding: 20px;
+    }
+
+    .navigator h2 {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .nav-summary {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 58vh;
+      overflow: auto;
+      padding: 2px;
+    }
+
+    .nav-number {
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-number.current {
+      color: white;
+      border-color: var(--navy);
+      background: var(--navy);
+    }
+
+    .nav-number.answered:not(.current) {
+      color: var(--teal);
+      border-color: #91ccc8;
+      background: #e8f6f5;
+    }
+
+    .nav-number.flagged:not(.current) {
+      box-shadow: inset 0 -4px 0 #e4a11b;
+    }
+
+    .legend {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .legend-row { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--line); }
+    .dot-answered { background: #e8f6f5; border-color: #91ccc8; }
+    .dot-current { background: var(--navy); border-color: var(--navy); }
+    .dot-flagged { background: #e4a11b; border-color: #e4a11b; }
+    .navigator .primary { width: 100%; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(16, 28, 45, 0.62);
+    }
+
+    .modal {
+      width: min(520px, 100%);
+      padding: 28px;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h2 { margin: 0 0 8px; color: var(--navy); }
+    .modal p { color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+    .results-card { padding: clamp(24px, 5vw, 50px); }
+
+    .score-hero {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 32px;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .score-ring {
+      display: grid;
+      width: 180px;
+      height: 180px;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal) var(--score-angle), #dfe8ee 0);
+      position: relative;
+    }
+
+    .score-ring::before {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .score-ring-content { position: relative; text-align: center; }
+    .score-ring strong { display: block; color: var(--navy); font-size: 2rem; }
+    .score-ring span { color: var(--muted); font-size: 0.86rem; }
+
+    .result-title {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.08;
+    }
+
+    .result-copy { color: var(--muted); font-size: 1.05rem; }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .breakdown-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+
+    .breakdown-card span { display: block; color: var(--muted); font-size: 0.82rem; }
+    .breakdown-card strong { color: var(--navy); font-size: 1.3rem; }
+
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+
+    .review-title {
+      margin: 34px 0 14px;
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+
+    .review-list { display: grid; gap: 12px; }
+
+    .review-item {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-left-width: 5px;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .review-item.correct { border-left-color: var(--correct); background: var(--correct-bg); }
+    .review-item.wrong { border-left-color: var(--wrong); background: var(--wrong-bg); }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .review-head strong { color: var(--navy); }
+    .review-status { font-size: 0.82rem; font-weight: 800; }
+    .correct .review-status { color: var(--correct); }
+    .wrong .review-status { color: var(--wrong); }
+    .review-prompt { margin: 0 0 9px; }
+    .review-answer { color: var(--muted); font-size: 0.92rem; }
+    .review-answer b { color: var(--ink); }
+
+    .empty-warning {
+      margin-top: 10px;
+      color: var(--warning);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 880px) {
+      .feature-grid, .breakdown { grid-template-columns: 1fr; }
+      .quiz-layout { grid-template-columns: 1fr; }
+      .navigator { position: static; order: -1; }
+      .question-grid { grid-template-columns: repeat(10, 1fr); max-height: none; }
+      .score-hero { grid-template-columns: 1fr; text-align: center; }
+      .score-ring { margin: 0 auto; }
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 20px, 1180px); padding-top: 14px; }
+      .brand { margin-left: 4px; }
+      .question-grid { grid-template-columns: repeat(5, 1fr); }
+      .header-row { align-items: flex-start; }
+      .question-actions { flex-direction: column; }
+      .action-group { display: grid; grid-template-columns: 1fr 1fr; }
+      .question-actions > button, .action-group button { width: 100%; }
+      .choice { padding: 12px; }
+      .modal-actions { flex-direction: column-reverse; }
+      .modal-actions button { width: 100%; }
+    }
+
+    @media print {
+      body { background: white; }
+      .brand, #startScreen, #quizScreen, .result-actions { display: none !important; }
+      #resultsScreen { display: block !important; }
+      .panel { box-shadow: none; border: 0; }
+      .shell { width: 100%; padding: 0; }
+      .review-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">Rx</div>
+      <div>Pharmacoepidemiology Assessment</div>
+    </div>
+
+    <section id="startScreen" class="panel start-card">
+      <div class="eyebrow">Interactive 100-question test</div>
+      <h1>Pharmacoepidemiology &amp; Pharmacovigilance</h1>
+      <p class="lead">Complete the three sections at your own pace. Your answers are saved in this browser, and your marks are shown only after you submit the test.</p>
+
+      <div class="feature-grid">
+        <div class="feature"><strong>35</strong><span>Assertion &amp; Reason questions</span></div>
+        <div class="feature"><strong>35</strong><span>Single-best-answer questions</span></div>
+        <div class="feature"><strong>30</strong><span>Multiple Completion questions</span></div>
+      </div>
+
+      <label class="field-label" for="candidateName">Candidate name</label>
+      <input id="candidateName" class="name-input" type="text" maxlength="80" placeholder="Enter your name">
+      <div class="start-actions">
+        <button id="startButton" class="primary" type="button">Start test</button>
+        <button id="resumeButton" class="secondary hidden" type="button">Resume saved test</button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <header class="panel quiz-header">
+            <div class="header-row">
+              <div>
+                <div id="candidateDisplay" class="candidate"></div>
+                <div id="sectionDisplay" class="progress-copy"></div>
+              </div>
+              <div id="progressDisplay" class="progress-copy"></div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+          </header>
+
+          <article class="panel question-card">
+            <div class="question-meta">
+              <span id="questionSection" class="pill pill-section"></span>
+              <span id="questionNumber" class="pill pill-number"></span>
+            </div>
+            <h2 id="questionPrompt" class="question-prompt"></h2>
+            <div id="statementList" class="statement-list hidden"></div>
+            <div id="choices" class="choices"></div>
+            <div id="unansweredNote" class="empty-warning hidden">Choose an answer before moving on, or flag this question to revisit it.</div>
+
+            <div class="question-actions">
+              <div class="action-group">
+                <button id="previousButton" class="secondary" type="button">Previous</button>
+                <button id="flagButton" class="ghost" type="button">Flag for review</button>
+              </div>
+              <button id="nextButton" class="primary" type="button">Next question</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="panel navigator">
+          <h2>Question navigator</h2>
+          <div id="navSummary" class="nav-summary"></div>
+          <div id="questionGrid" class="question-grid"></div>
+          <div class="legend">
+            <div class="legend-row"><span class="dot dot-current"></span> Current</div>
+            <div class="legend-row"><span class="dot dot-answered"></span> Answered</div>
+            <div class="legend-row"><span class="dot dot-flagged"></span> Flagged</div>
+          </div>
+          <button id="submitButton" class="primary" type="button">Submit test</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultsScreen" class="panel results-card hidden">
+      <div class="score-hero">
+        <div id="scoreRing" class="score-ring">
+          <div class="score-ring-content">
+            <strong id="scorePercent"></strong>
+            <span id="scoreFraction"></span>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow">Assessment complete</div>
+          <h2 id="resultTitle" class="result-title"></h2>
+          <p id="resultCopy" class="result-copy"></p>
+        </div>
+      </div>
+
+      <div id="breakdown" class="breakdown"></div>
+      <div class="result-actions">
+        <button id="reviewWrongButton" class="primary" type="button">Review incorrect answers</button>
+        <button id="reviewAllButton" class="secondary" type="button">Review all answers</button>
+        <button id="printButton" class="secondary" type="button">Print results</button>
+        <button id="retakeButton" class="ghost" type="button">Retake test</button>
+      </div>
+
+      <h3 id="reviewTitle" class="review-title hidden">Answer review</h3>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </main>
+
+  <div id="submitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal">
+      <h2 id="submitModalTitle">Submit your test?</h2>
+      <p id="submitModalCopy"></p>
+      <div class="modal-actions">
+        <button id="cancelSubmitButton" class="secondary" type="button">Continue test</button>
+        <button id="confirmSubmitButton" class="danger" type="button">Submit and show marks</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"number": 1, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Pharmacoepidemiology is described as a 'bridge science' BECAUSE it draws its focus of inquiry from clinical pharmacology and its methods of inquiry from epidemiology.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 2, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Brian Strom is considered the founder of modern pharmacoepidemiology BECAUSE he was the first person to use the word 'pharmacoepidemiology' in a published article.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "B"}, {"number": 3, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The major application of pharmacoepidemiology principles is after drug marketing BECAUSE pre-marketing clinical trials are large enough to detect all adverse drug reactions.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "C"}, {"number": 4, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Pharmacoepidemiology is interested in both common, predictable adverse drug reactions and uncommon, unpredictable ones BECAUSE pharmacoepidemiologists apply epidemiology principles to study drug effects in human populations.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 5, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The story of modern pharmacovigilance effectively began in 1961 BECAUSE the thalidomide tragedy exposed the dangers of inadequate pre-marketing safety testing.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 6, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Thalidomide caused phocomelia in approximately 10,000 fetuses worldwide BECAUSE it is a potent human teratogen that was marketed as safe for use in pregnancy.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 7, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Clinical trials adequately detect all serious adverse drug reactions before a drug is marketed BECAUSE clinical trials enroll large, diverse populations including pregnant women, neonates, and the elderly.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "E"}, {"number": 8, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The WHO Programme for International Drug Monitoring was established in 1968 BECAUSE the thalidomide tragedy demonstrated the need for international collaboration in drug safety monitoring.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 9, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Ghana joined the WHO Programme for International Drug Monitoring in 2001 BECAUSE Ghana's drug safety reporting is regulated by the Food and Drugs Authority (FDA).", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "B"}, {"number": 10, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "A side-effect of a drug is always undesirable BECAUSE a side-effect is, by definition, an unintended effect of a medicine.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "D"}, {"number": 11, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "An adverse event (AE) is necessarily caused by the drug being administered BECAUSE an AE is defined as any undesirable occurrence in the context of drug treatment.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "D"}, {"number": 12, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Type A adverse drug reactions tend to be dose-related and predictable BECAUSE they represent an augmentation of the drug's known pharmacological effect.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 13, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Type B adverse drug reactions represent the major focus of many pharmacoepidemiology studies BECAUSE they are uncommon, dose-independent, and potentially more serious than Type A reactions.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 14, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Anaphylaxis with penicillin is a classic example of a Type A adverse drug reaction BECAUSE anaphylaxis is predictable from the pharmacology of penicillin.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "E"}, {"number": 15, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Bleeding with warfarin is classified as a Type A adverse drug reaction BECAUSE it is predictable and dose-related, arising from the same mechanism as warfarin's therapeutic anticoagulant effect.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 16, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "In the DoTS classification system, 'collateral reactions' occur at standard therapeutic concentrations BECAUSE they occur in tissues other than those in which the therapeutic action is sought.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "B"}, {"number": 17, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Hyper-susceptibility reactions in the DoTS classification can be either immune-mediated or non-immune-mediated BECAUSE susceptibility to adverse drug reactions depends only on genetic factors.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "C"}, {"number": 18, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Post-marketing surveillance (PMS) is considered the cornerstone of pharmacoepidemiology BECAUSE PMS systematically monitors the safety and effectiveness of new drugs in real-world settings after approval.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 19, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "No drug that is pharmacologically effective is without hazard BECAUSE pharmacovigilance is fundamentally concerned with preventing adverse drug reactions.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "B"}, {"number": 20, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The Uppsala Monitoring Centre (UMC) manages the global ADR database VigiBase BECAUSE the UMC, established in 1978 in Uppsala, Sweden, serves as the operational centre for the WHO Programme for International Drug Monitoring.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 21, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Absolute risk is more useful clinical information than relative risk BECAUSE absolute risk is always easier to measure than relative risk in pharmacoepidemiology studies.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "C"}, {"number": 22, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "In pharmacovigilance, all congenital abnormalities are classified as 'serious' adverse reactions BECAUSE seriousness is reserved for outcomes that are fatal or life-threatening only.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "C"}, {"number": 23, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The 'Yellow Card' scheme was introduced in the UK in 1964 BECAUSE it was designed as a spontaneous reporting form for suspected drug toxicity.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 24, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Under-reporting of ADRs is a major limitation of spontaneous reporting systems BECAUSE a report is more likely to be submitted when the ADR is serious, unrecognized, or involves a new drug.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "B"}, {"number": 25, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Drug utilization review (DUR) is an authorized, structural, and continuing program BECAUSE DUR studies aim to evaluate the appropriateness of drug therapy and correct deficiencies in drug use.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "B"}, {"number": 26, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Pharmacoepidemiology acquires its methods of inquiry from clinical pharmacology BECAUSE epidemiology provides the techniques for studying drug effects at the population level.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "D"}, {"number": 27, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Confounding bias in pharmacoepidemiology consistently pushes results in one direction BECAUSE unlike random error, bias is a systematic error in study design, conduct, or analysis.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 28, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "A signal in pharmacovigilance is reported information on a possible causal relationship between an adverse event and a drug BECAUSE three cases are generally considered the minimum number needed to raise a signal.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "B"}, {"number": 29, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Cerivastatin (Baycol) was withdrawn from the market because of hepatotoxicity BECAUSE post-marketing surveillance identified an unacceptable risk in real-world populations.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "D"}, {"number": 30, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The purpose of pharmacovigilance is to minimize in practice the potential for harm associated with all active medicines BECAUSE pharmacovigilance is considered to start only after a drug has been on the market for at least five years.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "C"}, {"number": 31, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Randomized clinical trials represent the highest level of evidence in the hierarchy of study designs for pharmacoepidemiology BECAUSE systematic reviews and meta-analyses of RCTs provide an even higher level of evidence.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "D"}, {"number": 32, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Pharmacists are in a prime position to identify issues that a pharmacoepidemiologist may want to study BECAUSE pharmacists can identify and report adverse drug events in clinical practice.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 33, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The WHO defines drug utilization as the marketing, distribution, prescription, and use of drugs in a society BECAUSE drug utilization studies emphasize only the economic consequences of drug use.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "C"}, {"number": 34, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "Safety in pharmacovigilance means a complete absence of any harm BECAUSE there is no such thing as absolute safety with any active medicine.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "D"}, {"number": 35, "section": "A", "sectionTitle": "Assertion & Reason", "type": "assertion_reason", "prompt": "The main communication requirements for a drug safety communication can be recalled using the mnemonic 'ABOUT' BECAUSE ABOUT stands for Accurate, Balanced, Open, Understandable, and Targeted.", "choices": [{"key": "A", "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."}, {"key": "B", "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."}, {"key": "C", "text": "The first statement is TRUE, but the second statement is FALSE."}, {"key": "D", "text": "The first statement is FALSE, but the second statement is TRUE."}, {"key": "E", "text": "Both statements are FALSE."}], "answer": "A"}, {"number": 36, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following best defines pharmacoepidemiology according to Porta and Hartzema?", "choices": [{"key": "A", "text": "The study of drug metabolism in large human populations"}, {"key": "B", "text": "The application of epidemiologic knowledge, methods, and reasoning to study the effects and uses of drugs in human populations"}, {"key": "C", "text": "The study of the distribution of diseases in populations"}, {"key": "D", "text": "The science of adverse drug reactions in clinical trials"}, {"key": "E", "text": "The monitoring of drug safety by pharmaceutical companies"}], "answer": "B"}, {"number": 37, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Pharmacoepidemiology is best described as a 'bridge science' connecting which two primary disciplines?", "choices": [{"key": "A", "text": "Biostatistics and demography"}, {"key": "B", "text": "Clinical pharmacology and epidemiology"}, {"key": "C", "text": "Pharmacokinetics and pharmacodynamics"}, {"key": "D", "text": "Medicine and computer science"}, {"key": "E", "text": "Toxicology and public health"}], "answer": "B"}, {"number": 38, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "The thalidomide tragedy led directly to which of the following regulatory developments?", "choices": [{"key": "A", "text": "Establishment of the FDA Adverse Event Reporting System (FAERS)"}, {"key": "B", "text": "Introduction of the Yellow Card spontaneous reporting scheme in the UK in 1964"}, {"key": "C", "text": "Creation of the Uppsala Monitoring Centre in 1968"}, {"key": "D", "text": "Founding of the International Council for Harmonisation (ICH)"}, {"key": "E", "text": "Ghana joining the WHO Drug Monitoring Programme"}], "answer": "B"}, {"number": 39, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which birth defect was most characteristically associated with thalidomide?", "choices": [{"key": "A", "text": "Spina bifida"}, {"key": "B", "text": "Microcephaly"}, {"key": "C", "text": "Phocomelia"}, {"key": "D", "text": "Hydrocephalus"}, {"key": "E", "text": "Cleft palate"}], "answer": "C"}, {"number": 40, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "According to the WHO definition, pharmacovigilance is the science and activities relating to the:", "choices": [{"key": "A", "text": "Development, testing, and approval of new medicines"}, {"key": "B", "text": "Detection, assessment, understanding, prevention and management of ADRs or any drug-related issue"}, {"key": "C", "text": "Marketing and distribution of pharmaceutical products"}, {"key": "D", "text": "Pharmacokinetics of drugs in special populations"}, {"key": "E", "text": "Cost-effectiveness analysis of drug therapies"}], "answer": "B"}, {"number": 41, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following drugs was withdrawn from the market primarily due to rhabdomyolysis?", "choices": [{"key": "A", "text": "Rofecoxib (Vioxx)"}, {"key": "B", "text": "Troglitazone (Rezulin)"}, {"key": "C", "text": "Astemizole (Hismanal)"}, {"key": "D", "text": "Cerivastatin (Baycol)"}, {"key": "E", "text": "Rosiglitazone (Avandia)"}], "answer": "D"}, {"number": 42, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "In Ghana, the National Pharmacovigilance Centre currently receives approximately how many ADR reports per 1,000,000 population?", "choices": [{"key": "A", "text": "200–500"}, {"key": "B", "text": "50–100"}, {"key": "C", "text": "12"}, {"key": "D", "text": "1,000"}, {"key": "E", "text": "500–1,000"}], "answer": "C"}, {"number": 43, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "The VigiFlow system managed by the Uppsala Monitoring Centre is primarily used for:", "choices": [{"key": "A", "text": "Signal detection using artificial intelligence"}, {"key": "B", "text": "Collection, management, and submission of ADR reports by national regulatory authorities"}, {"key": "C", "text": "Standardized medical terminology coding for adverse events"}, {"key": "D", "text": "Advanced data analysis and visualization of ADR data"}, {"key": "E", "text": "Regulatory approval of new medicines in member countries"}], "answer": "B"}, {"number": 44, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which ICH guideline specifically addresses periodic safety update reports (PSURs)?", "choices": [{"key": "A", "text": "ICH E2A"}, {"key": "B", "text": "ICH E2B"}, {"key": "C", "text": "ICH E2C"}, {"key": "D", "text": "ICH E2E"}, {"key": "E", "text": "ICH E1A"}], "answer": "C"}, {"number": 45, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "A patient taking warfarin develops significant bleeding. According to ADR classification, this is most accurately described as:", "choices": [{"key": "A", "text": "A Type B reaction — bizarre and unpredictable"}, {"key": "B", "text": "A Type C reaction — chronic effect"}, {"key": "C", "text": "A Type A reaction — augmented pharmacological effect"}, {"key": "D", "text": "A Type D reaction — delayed effect"}, {"key": "E", "text": "A Type E reaction — end-of-use effect"}], "answer": "C"}, {"number": 46, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Tardive dyskinesia occurring after long-term use of antipsychotic drugs is classified in the DoTS system under which time category?", "choices": [{"key": "A", "text": "Rapid reaction"}, {"key": "B", "text": "First-dose reaction"}, {"key": "C", "text": "Early reaction"}, {"key": "D", "text": "Intermediate reaction"}, {"key": "E", "text": "Late reaction"}], "answer": "E"}, {"number": 47, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following best describes a 'collateral reaction' in the DoTS classification?", "choices": [{"key": "A", "text": "A reaction that occurs at supra-therapeutic concentrations"}, {"key": "B", "text": "A reaction that occurs at sub-therapeutic concentrations in susceptible patients"}, {"key": "C", "text": "A reaction occurring at standard therapeutic doses, generally in a tissue other than the therapeutic target"}, {"key": "D", "text": "A reaction that is immune-mediated and requires prior sensitization"}, {"key": "E", "text": "A reaction occurring only on withdrawal of the drug"}], "answer": "C"}, {"number": 48, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following represents the highest level of evidence in the evidence hierarchy for pharmacoepidemiology studies?", "choices": [{"key": "A", "text": "Randomized controlled trials"}, {"key": "B", "text": "Prospective cohort studies"}, {"key": "C", "text": "Case-control studies"}, {"key": "D", "text": "Systematic reviews and meta-analyses of RCTs"}, {"key": "E", "text": "Cross-sectional studies"}], "answer": "D"}, {"number": 49, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "The 'Rule of Three' in pharmacovigilance safety assessment is applied when:", "choices": [{"key": "A", "text": "Three or more ADRs have been confirmed in a clinical trial"}, {"key": "B", "text": "Three regulatory authorities have reviewed a safety signal"}, {"key": "C", "text": "Zero adverse events have been observed in a defined population to estimate upper confidence limits"}, {"key": "D", "text": "A drug interaction involves three or more drugs"}, {"key": "E", "text": "Three different animal species have shown teratogenicity"}], "answer": "C"}, {"number": 50, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Cimetidine causes bleeding reactions in patients taking warfarin through which pharmacokinetic mechanism?", "choices": [{"key": "A", "text": "Inhibition of warfarin absorption"}, {"key": "B", "text": "Displacement of warfarin from plasma protein binding sites"}, {"key": "C", "text": "Inhibition of warfarin metabolism, increasing its anticoagulant effect"}, {"key": "D", "text": "Reduction of warfarin renal excretion"}, {"key": "E", "text": "Induction of cytochrome P450 enzymes increasing warfarin clearance"}], "answer": "C"}, {"number": 51, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following is the global database of suspected ADR reports managed by the Uppsala Monitoring Centre?", "choices": [{"key": "A", "text": "EudraVigilance"}, {"key": "B", "text": "FAERS"}, {"key": "C", "text": "VigiBase"}, {"key": "D", "text": "MedDRA"}, {"key": "E", "text": "VigiLyze"}], "answer": "C"}, {"number": 52, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Ghana's pharmacovigilance activities are primarily championed by which national body?", "choices": [{"key": "A", "text": "Ministry of Health (MoH)"}, {"key": "B", "text": "Ghana Health Service (GHS)"}, {"key": "C", "text": "National Health Insurance Authority (NHIA)"}, {"key": "D", "text": "Ghana Food and Drugs Authority (FDA)"}, {"key": "E", "text": "Health Facilities Regulatory Agency (HeFRA)"}], "answer": "D"}, {"number": 53, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "In ADR frequency descriptions used in pharmacovigilance, a 'rare' adverse reaction has an incidence of:", "choices": [{"key": "A", "text": "More than 1 in 10"}, {"key": "B", "text": "1 in 10 to 1 in 100"}, {"key": "C", "text": "1 in 100 to 1 in 1,000"}, {"key": "D", "text": "1 in 1,000 to 1 in 10,000"}, {"key": "E", "text": "Less than 1 in 10,000"}], "answer": "D"}, {"number": 54, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following is a statutory national database used as a source of pharmacoepidemiological data in Ghana?", "choices": [{"key": "A", "text": "FAERS database"}, {"key": "B", "text": "EudraVigilance"}, {"key": "C", "text": "Ghana Demographic and Health Survey and NHIA Claims Database"}, {"key": "D", "text": "CIOMS database"}, {"key": "E", "text": "Yellow Card database"}], "answer": "C"}, {"number": 55, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "The WHO definition of drug utilization places special emphasis on:", "choices": [{"key": "A", "text": "The pharmacokinetics and pharmacodynamics of drugs"}, {"key": "B", "text": "Pre-clinical safety testing of new drugs"}, {"key": "C", "text": "The resulting medical, social, and economic consequences of drug use"}, {"key": "D", "text": "The efficacy of drugs in randomized controlled trials"}, {"key": "E", "text": "The distribution of drugs by pharmaceutical manufacturers only"}], "answer": "C"}, {"number": 56, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following drug interactions illustrates a pharmacodynamic drug interaction?", "choices": [{"key": "A", "text": "Cimetidine inhibiting warfarin metabolism leading to bleeding"}, {"key": "B", "text": "Amiodarone reducing digoxin excretion"}, {"key": "C", "text": "An ACE inhibitor combined with a potassium-sparing diuretic causing hyperkalaemia"}, {"key": "D", "text": "Grapefruit juice inhibiting calcium channel blocker metabolism"}, {"key": "E", "text": "St. John's Wort inducing ciclosporin metabolism"}], "answer": "C"}, {"number": 57, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following special populations is most likely to be excluded from pre-marketing clinical trials, necessitating pharmacovigilance post-marketing?", "choices": [{"key": "A", "text": "Adults aged 18–40 with no comorbidities"}, {"key": "B", "text": "Male volunteers with single-disease indication"}, {"key": "C", "text": "Patients with the specific disease under study"}, {"key": "D", "text": "Neonates, pregnant women, and elderly patients"}, {"key": "E", "text": "Hospital inpatients with the target condition"}], "answer": "D"}, {"number": 58, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "In pharmacoepidemiology, 'exposure' is most precisely defined as:", "choices": [{"key": "A", "text": "Any environmental hazard that causes disease"}, {"key": "B", "text": "A person's contact with a drug including the act of taking, receiving, or being prescribed a medication"}, {"key": "C", "text": "The incidence of adverse outcomes in a population"}, {"key": "D", "text": "The pharmacokinetic parameters of a drug in the body"}, {"key": "E", "text": "The duration of a clinical trial"}], "answer": "B"}, {"number": 59, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Rofecoxib (Vioxx) was withdrawn from the market due to:", "choices": [{"key": "A", "text": "Agranulocytosis"}, {"key": "B", "text": "Hepatotoxicity"}, {"key": "C", "text": "Rhabdomyolysis"}, {"key": "D", "text": "Myocardial infarction risk"}, {"key": "E", "text": "QT interval prolongation and arrhythmias"}], "answer": "D"}, {"number": 60, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following statements about the scope of pharmacovigilance is CORRECT?", "choices": [{"key": "A", "text": "Pharmacovigilance only applies to synthetic chemical drugs"}, {"key": "B", "text": "Pharmacovigilance does not include herbals or traditional medicines"}, {"key": "C", "text": "PV has been widened to include biological products, herbals, and complementary medicines"}, {"key": "D", "text": "PV applies only after a drug has been on the market for two years"}, {"key": "E", "text": "PV is exclusively the responsibility of pharmaceutical companies"}], "answer": "C"}, {"number": 61, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "The concept of 'safety' in pharmacovigilance is best described as:", "choices": [{"key": "A", "text": "The complete absence of any adverse drug reaction"}, {"key": "B", "text": "A low probability of harm that is acceptable given the expected benefits"}, {"key": "C", "text": "A guarantee that no patient will ever experience an adverse event"}, {"key": "D", "text": "The result of successful pre-clinical animal testing"}, {"key": "E", "text": "The absence of toxicity in Phase II clinical trials"}], "answer": "B"}, {"number": 62, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "A comparative effectiveness research study comparing two antihypertensive agents in real-world patients is BEST classified as which type of pharmacoepidemiology research?", "choices": [{"key": "A", "text": "Drug utilization study"}, {"key": "B", "text": "Pharmacoeconomics study"}, {"key": "C", "text": "Comparative effectiveness research"}, {"key": "D", "text": "Risk management study"}, {"key": "E", "text": "Special population study"}], "answer": "C"}, {"number": 63, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "The Federal Food and Cosmetic Act in the USA was established in response to which drug disaster?", "choices": [{"key": "A", "text": "The thalidomide tragedy of 1961"}, {"key": "B", "text": "Chloroform deaths from anesthesia in 1848"}, {"key": "C", "text": "The 1937 sulfanilamide elixir tragedy causing 107 deaths"}, {"key": "D", "text": "Gastrointestinal toxicity of aspirin"}, {"key": "E", "text": "Deaths from penicillin anaphylaxis"}], "answer": "C"}, {"number": 64, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following is a strength of spontaneous ADR reporting systems?", "choices": [{"key": "A", "text": "They provide accurate incidence data for adverse reactions"}, {"key": "B", "text": "They eliminate under-reporting through mandatory participation"}, {"key": "C", "text": "They can be universally applied to all drugs at all times and rapidly capture clinical suspicions"}, {"key": "D", "text": "They allow direct comparison with a control group"}, {"key": "E", "text": "They provide definitive proof of causality between drugs and adverse events"}], "answer": "C"}, {"number": 65, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following enzymes is a major site of pharmacokinetic drug-drug interactions?", "choices": [{"key": "A", "text": "Monoamine oxidase"}, {"key": "B", "text": "Hepatic cytochrome P450"}, {"key": "C", "text": "Acetylcholinesterase"}, {"key": "D", "text": "Xanthine oxidase"}, {"key": "E", "text": "Cyclo-oxygenase"}], "answer": "B"}, {"number": 66, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Terfenadine was superseded by fexofenadine in the treatment of hay fever because terfenadine:", "choices": [{"key": "A", "text": "Caused sedation at normal doses"}, {"key": "B", "text": "Was associated with rare but serious QT interval prolongation and ventricular arrhythmias"}, {"key": "C", "text": "Had poor oral bioavailability"}, {"key": "D", "text": "Caused severe hepatotoxicity"}, {"key": "E", "text": "Was associated with rhabdomyolysis in elderly patients"}], "answer": "B"}, {"number": 67, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "In the context of pharmacoepidemiology outcomes, drug-induced liver injury (hepatotoxicity) is an example of:", "choices": [{"key": "A", "text": "A therapeutic (beneficial) outcome"}, {"key": "B", "text": "An adverse outcome"}, {"key": "C", "text": "A pharmacokinetic parameter"}, {"key": "D", "text": "A confounding variable"}, {"key": "E", "text": "A measure of drug efficacy"}], "answer": "B"}, {"number": 68, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "The CIOMS (Council for International Organizations of Medical Sciences) forms are widely used for:", "choices": [{"key": "A", "text": "Approving new drug applications globally"}, {"key": "B", "text": "International safety reporting and standardized ADR submission"}, {"key": "C", "text": "Pharmacoeconomic analysis of drug therapies"}, {"key": "D", "text": "Conducting phase III clinical trials"}, {"key": "E", "text": "Registering pharmacovigilance centres with WHO"}], "answer": "B"}, {"number": 69, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following correctly describes a 'suspected ADR'?", "choices": [{"key": "A", "text": "An adverse event confirmed by rechallenge to be definitively caused by the drug"}, {"key": "B", "text": "Any adverse event occurring in a clinical trial regardless of drug exposure"}, {"key": "C", "text": "An adverse event for which there is a reasonable possibility that the drug caused the event, based on clinical judgement"}, {"key": "D", "text": "A Type B adverse reaction that has been confirmed by mechanistic studies"}, {"key": "E", "text": "An ADR documented in the approved product labelling"}], "answer": "C"}, {"number": 70, "section": "B", "sectionTitle": "Multiple Choice", "type": "multiple_choice", "prompt": "Which of the following study designs in pharmacoepidemiology is most susceptible to recall bias?", "choices": [{"key": "A", "text": "Prospective cohort study"}, {"key": "B", "text": "Randomized controlled trial"}, {"key": "C", "text": "Case-control study"}, {"key": "D", "text": "Cross-sectional study"}, {"key": "E", "text": "Drug utilization study using pharmacy databases"}], "answer": "C"}, {"number": 71, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are recognized research areas within pharmacoepidemiology?", "statements": [{"number": 1, "text": "Drug utilization studies"}, {"number": 2, "text": "Pharmacovigilance (drug safety)"}, {"number": 3, "text": "Comparative effectiveness research"}, {"number": 4, "text": "Medication adherence studies"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 72, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "According to the lectures, the aims of pharmacoepidemiology include:", "statements": [{"number": 1, "text": "Monitoring drug safety to detect and prevent ADRs"}, {"number": 2, "text": "Evaluating drug effectiveness in real-world settings"}, {"number": 3, "text": "Identifying risk factors for drug outcomes"}, {"number": 4, "text": "Assessing benefit–risk balance of medications"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 73, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following factors predispose individuals to adverse drug reactions?", "statements": [{"number": 1, "text": "Age (elderly and neonates)"}, {"number": 2, "text": "Impaired hepatic or renal function"}, {"number": 3, "text": "Polypharmacy"}, {"number": 4, "text": "Female gender"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 74, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are classified as 'serious' adverse reactions under pharmacovigilance definitions?", "statements": [{"number": 1, "text": "Death"}, {"number": 2, "text": "Life-threatening events"}, {"number": 3, "text": "Congenital anomalies"}, {"number": 4, "text": "Reactions resulting in persistent disability"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 75, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are lessons learned from the thalidomide tragedy?", "statements": [{"number": 1, "text": "The need for adequate testing of medicines prior to marketing"}, {"number": 2, "text": "The need for government regulation of medicines"}, {"number": 3, "text": "Avoidance of unnecessary use of medicines in pregnancy"}, {"number": 4, "text": "Not everyone is at the same risk of a particular adverse effect"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 76, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "The Uppsala Monitoring Centre (UMC) is involved in which of the following activities?", "statements": [{"number": 1, "text": "Managing the VigiBase global ADR database"}, {"number": 2, "text": "Providing technical support and training for member countries"}, {"number": 3, "text": "Developing pharmacovigilance tools and databases"}, {"number": 4, "text": "Approving new drugs for use in member countries"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "A"}, {"number": 77, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are sources of data on drug use in pharmacoepidemiology?", "statements": [{"number": 1, "text": "Institutional record systems (hospital/pharmacy claims)"}, {"number": 2, "text": "National databases such as the Ghana Demographic and Health Survey"}, {"number": 3, "text": "Health insurance groups and third-party payers"}, {"number": 4, "text": "Field data from drug dispensers and sellers"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 78, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Reasons why pharmacovigilance is necessary despite pre-marketing clinical trials include:", "statements": [{"number": 1, "text": "Insufficient evidence of safety from pre-clinical studies"}, {"number": 2, "text": "Limited number of study participants in clinical trials"}, {"number": 3, "text": "Limited indication studied in clinical trials"}, {"number": 4, "text": "Special populations such as children and pregnant women are often excluded from trials"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 79, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are components of the DoTS classification of adverse drug reactions?", "statements": [{"number": 1, "text": "Dose-relatedness (Toxic, Collateral, Hyper-susceptibility)"}, {"number": 2, "text": "Time course (Rapid, First-dose, Early, Intermediate, Late, Delayed)"}, {"number": 3, "text": "Susceptibility factors (age, sex, genetics, disease)"}, {"number": 4, "text": "Severity grading (Trivial, Mild, Moderate, Severe)"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "A"}, {"number": 80, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following drugs were withdrawn from the market for post-marketing safety reasons after the year 2000?", "statements": [{"number": 1, "text": "Rofecoxib (Vioxx) — myocardial infarction"}, {"number": 2, "text": "Troglitazone (Rezulin) — hepatotoxicity"}, {"number": 3, "text": "Cerivastatin (Baycol) — rhabdomyolysis"}, {"number": 4, "text": "Rosiglitazone (Avandia) — increased risk of heart failure and MI"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 81, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are principal activities of pharmacovigilance?", "statements": [{"number": 1, "text": "Identifying medication errors"}, {"number": 2, "text": "Monitoring product safety including vaccines and biologicals"}, {"number": 3, "text": "Detecting counterfeit or substandard medicines"}, {"number": 4, "text": "Assessing drug-drug interactions"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 82, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following statements about Type B (bizarre) adverse drug reactions are correct?", "statements": [{"number": 1, "text": "They are not dose-related"}, {"number": 2, "text": "They are unpredictable from the drug's pharmacology"}, {"number": 3, "text": "They may be serious or irreversible"}, {"number": 4, "text": "They are the most common type of ADR encountered in clinical practice"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "A"}, {"number": 83, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following mechanisms can lead to an adverse drug reaction through drug interactions?", "statements": [{"number": 1, "text": "Pharmacodynamic interactions (additive or antagonistic effects)"}, {"number": 2, "text": "Altered drug absorption"}, {"number": 3, "text": "Displacement from plasma protein binding affecting distribution"}, {"number": 4, "text": "Inhibition or induction of cytochrome P450 enzymes affecting metabolism"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 84, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "The regulatory framework governing pharmacovigilance practice in Ghana includes:", "statements": [{"number": 1, "text": "Public Health Act, 2012 (Act 851)"}, {"number": 2, "text": "FDA Guidelines for Safety Monitoring"}, {"number": 3, "text": "ICH E2 guidelines"}, {"number": 4, "text": "Marketing authorization holder obligations"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 85, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are key issues evaluated during pharmacovigilance signal evaluation?", "statements": [{"number": 1, "text": "Causality — does the balance of evidence support cause and effect?"}, {"number": 2, "text": "Frequency — what is the estimated absolute risk?"}, {"number": 3, "text": "Clinical implications — is the reaction serious or potentially fatal?"}, {"number": 4, "text": "Preventability — are there measures to prevent the ADR or serious outcomes?"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 86, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are valid types of bias encountered in pharmacoepidemiology studies?", "statements": [{"number": 1, "text": "Selection bias"}, {"number": 2, "text": "Information bias"}, {"number": 3, "text": "Confounding bias"}, {"number": 4, "text": "Recall bias"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 87, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are basic concepts of pharmacoepidemiology as presented in the lectures?", "statements": [{"number": 1, "text": "Drug utilization"}, {"number": 2, "text": "Exposure"}, {"number": 3, "text": "Adverse drug reactions"}, {"number": 4, "text": "Study designs"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 88, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Advantages of the DoTS classification over the traditional A/B classification of ADRs include:", "statements": [{"number": 1, "text": "It addresses limitations where many ADRs do not clearly fit into the A/B categories"}, {"number": 2, "text": "It provides pointers as to how specific ADRs may be avoided"}, {"number": 3, "text": "It considers the time course of the reaction"}, {"number": 4, "text": "It only applies to immune-mediated adverse reactions"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "A"}, {"number": 89, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following approaches can be used to evaluate the effectiveness of pharmacovigilance actions taken regarding a drug safety issue?", "statements": [{"number": 1, "text": "Testing whether communications have been received and understood"}, {"number": 2, "text": "Analysing the effect of actions on prescribing patterns"}, {"number": 3, "text": "Monitoring spontaneously reported cases to see if serious cases continue"}, {"number": 4, "text": "Conducting formal epidemiological studies to measure morbidity/mortality reduction"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 90, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are risk measures used in pharmacoepidemiology studies to quantify associations between drug exposure and outcomes?", "statements": [{"number": 1, "text": "Incidence rate"}, {"number": 2, "text": "Relative risk (RR)"}, {"number": 3, "text": "Odds ratio (OR)"}, {"number": 4, "text": "Hazard ratio (HR)"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 91, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are applications of pharmacoepidemiology research?", "statements": [{"number": 1, "text": "Providing evidence to support national drug policy and guidelines"}, {"number": 2, "text": "Supporting pharmaceutical industry marketing decisions"}, {"number": 3, "text": "Helping practitioners make informed drug therapy choices"}, {"number": 4, "text": "Providing legal evidence about whether a drug product caused an adverse event"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "B"}, {"number": 92, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Susceptibility factors affecting an individual's risk of an adverse drug reaction in the DoTS classification include:", "statements": [{"number": 1, "text": "Genetic factors and pharmacogenomics"}, {"number": 2, "text": "Age and sex"}, {"number": 3, "text": "Concomitant diseases"}, {"number": 4, "text": "Concomitant drugs and dietary products"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 93, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are characteristics of a valid spontaneous ADR report submitted to a company or regulatory authority?", "statements": [{"number": 1, "text": "An identifiable patient"}, {"number": 2, "text": "An identifiable reporter"}, {"number": 3, "text": "A suspect drug"}, {"number": 4, "text": "A description of the adverse event"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 94, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are recognized benefits of an effective pharmacovigilance system?", "statements": [{"number": 1, "text": "Early detection of risks and risk factors associated with medicines"}, {"number": 2, "text": "Generation of evidence to inspire public confidence in healthcare"}, {"number": 3, "text": "Prevention and minimization of harm associated with ADRs"}, {"number": 4, "text": "Complete elimination of all adverse drug reactions"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "A"}, {"number": 95, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following drugs exhibit a pharmacokinetic interaction through inhibition of cytochrome P450 enzymes, potentially leading to ADRs?", "statements": [{"number": 1, "text": "Cimetidine (inhibits warfarin metabolism)"}, {"number": 2, "text": "St. John's Wort (induces ciclosporin metabolism — enzyme inducer, not inhibitor)"}, {"number": 3, "text": "Grapefruit juice (inhibits calcium channel blocker metabolism)"}, {"number": 4, "text": "Amiodarone (reduces digoxin excretion through renal mechanism)"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "B"}, {"number": 96, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are stated objectives of the WHO's pharmacoepidemiological efforts?", "statements": [{"number": 1, "text": "Ensuring the quality of drugs"}, {"number": 2, "text": "Ensuring the safety of drugs"}, {"number": 3, "text": "Ensuring the effectiveness of drugs"}, {"number": 4, "text": "Ensuring the profitability of pharmaceutical companies"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "A"}, {"number": 97, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are challenges to pharmacovigilance practice in Africa as outlined in the lectures?", "statements": [{"number": 1, "text": "Underreporting of ADRs"}, {"number": 2, "text": "Limited awareness among healthcare professionals"}, {"number": 3, "text": "Infrastructure limitations"}, {"number": 4, "text": "Excessive mandatory reporting burden on healthcare workers"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "A"}, {"number": 98, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are roles of the pharmacist in pharmacoepidemiology and pharmacovigilance?", "statements": [{"number": 1, "text": "Identifying and reporting adverse drug events"}, {"number": 2, "text": "Conducting drug use evaluations for high-risk or high-cost drug products"}, {"number": 3, "text": "Making drug therapy choices informed by pharmacoepidemiology research"}, {"number": 4, "text": "Conducting pharmacoepidemiology research and monitoring medication adherence in populations"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 99, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following represent drug characteristics that influence the potential for prevention of adverse drug reactions?", "statements": [{"number": 1, "text": "Route of administration"}, {"number": 2, "text": "Therapeutic index"}, {"number": 3, "text": "Potential for drug-drug interactions"}, {"number": 4, "text": "Mechanisms of drug metabolism and route of excretion"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}, {"number": 100, "section": "C", "sectionTitle": "Multiple Completion", "type": "multiple_completion", "prompt": "Which of the following are pharmacoepidemiology data sources that fall under 'national databases'?", "statements": [{"number": 1, "text": "Ghana Demographic and Health Survey (GDHS)"}, {"number": 2, "text": "NHIA Claims Database"}, {"number": 3, "text": "District Health Information Management System (DHIMS)"}, {"number": 4, "text": "Pharmacoepidemiological surveillance systems"}], "choices": [{"key": "A", "text": "1, 2 and 3 only"}, {"key": "B", "text": "1 and 3 only"}, {"key": "C", "text": "2 and 4 only"}, {"key": "D", "text": "4 only"}, {"key": "E", "text": "All of the above (1, 2, 3 and 4)"}], "answer": "E"}];
+    const STORAGE_KEY = "pharmacoepidemiologyInteractiveTestV1";
+
+    const state = {
+      candidate: "",
+      current: 0,
+      answers: {},
+      flagged: {},
+      submitted: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const startScreen = $("startScreen");
+    const quizScreen = $("quizScreen");
+    const resultsScreen = $("resultsScreen");
+
+    function saveState() {
+      if (!state.submitted) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    }
+
+    function loadSavedState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!saved || saved.submitted) return false;
+        Object.assign(state, saved);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function showScreen(screen) {
+      [startScreen, quizScreen, resultsScreen].forEach((item) => item.classList.add("hidden"));
+      screen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function answeredCount() {
+      return Object.keys(state.answers).length;
+    }
+
+    function renderNavigator() {
+      const grid = $("questionGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((question, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "nav-number";
+        button.textContent = question.number;
+        button.setAttribute("aria-label", `Go to question ${question.number}`);
+        if (index === state.current) button.classList.add("current");
+        if (state.answers[question.number]) button.classList.add("answered");
+        if (state.flagged[question.number]) button.classList.add("flagged");
+        button.addEventListener("click", () => {
+          state.current = index;
+          saveState();
+          renderQuestion();
+        });
+        grid.appendChild(button);
+      });
+      $("navSummary").textContent = `${answeredCount()} answered · ${Object.keys(state.flagged).length} flagged`;
+    }
+
+    function renderQuestion() {
+      const question = QUESTIONS[state.current];
+      $("candidateDisplay").textContent = state.candidate || "Candidate";
+      $("sectionDisplay").textContent = `Section ${question.section}: ${question.sectionTitle}`;
+      $("progressDisplay").textContent = `Question ${question.number} of ${QUESTIONS.length}`;
+      $("progressBar").style.width = `${((state.current + 1) / QUESTIONS.length) * 100}%`;
+      $("questionSection").textContent = `Section ${question.section} · ${question.sectionTitle}`;
+      $("questionNumber").textContent = `Question ${question.number}`;
+      $("questionPrompt").textContent = question.prompt;
+      $("unansweredNote").classList.add("hidden");
+
+      const statements = $("statementList");
+      statements.innerHTML = "";
+      if (question.statements) {
+        question.statements.forEach((statement) => {
+          const row = document.createElement("div");
+          row.className = "statement";
+          const number = document.createElement("strong");
+          number.textContent = `${statement.number}.`;
+          const text = document.createElement("span");
+          text.textContent = statement.text;
+          row.append(number, text);
+          statements.appendChild(row);
+        });
+        statements.classList.remove("hidden");
+      } else {
+        statements.classList.add("hidden");
+      }
+
+      const choices = $("choices");
+      choices.innerHTML = "";
+      question.choices.forEach((choice) => {
+        const label = document.createElement("label");
+        label.className = "choice";
+        if (state.answers[question.number] === choice.key) label.classList.add("selected");
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `question-${question.number}`;
+        input.value = choice.key;
+        input.checked = state.answers[question.number] === choice.key;
+        input.addEventListener("change", () => {
+          state.answers[question.number] = choice.key;
+          delete state.flagged[question.number];
+          saveState();
+          renderQuestion();
+        });
+
+        const key = document.createElement("span");
+        key.className = "choice-key";
+        key.textContent = choice.key;
+        const text = document.createElement("span");
+        text.textContent = choice.text;
+        label.append(input, key, text);
+        choices.appendChild(label);
+      });
+
+      $("previousButton").disabled = state.current === 0;
+      $("nextButton").textContent = state.current === QUESTIONS.length - 1 ? "Review and submit" : "Next question";
+      $("flagButton").textContent = state.flagged[question.number] ? "Remove flag" : "Flag for review";
+      renderNavigator();
+    }
+
+    function goNext() {
+      const question = QUESTIONS[state.current];
+      if (!state.answers[question.number] && !state.flagged[question.number]) {
+        $("unansweredNote").classList.remove("hidden");
+        return;
+      }
+      if (state.current < QUESTIONS.length - 1) {
+        state.current += 1;
+        saveState();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        openSubmitModal();
+      }
+    }
+
+    function openSubmitModal() {
+      const unanswered = QUESTIONS.length - answeredCount();
+      const flagged = Object.keys(state.flagged).length;
+      const parts = [];
+      parts.push(unanswered ? `${unanswered} question${unanswered === 1 ? "" : "s"} unanswered` : "All questions answered");
+      if (flagged) parts.push(`${flagged} flagged for review`);
+      $("submitModalCopy").textContent = `${parts.join(" and ")}. Once submitted, your marks and answer review will be displayed.`;
+      $("submitModal").classList.remove("hidden");
+    }
+
+    function calculateResults() {
+      const sectionTotals = { A: 0, B: 0, C: 0 };
+      const sectionCorrect = { A: 0, B: 0, C: 0 };
+      let correct = 0;
+      QUESTIONS.forEach((question) => {
+        sectionTotals[question.section] += 1;
+        if (state.answers[question.number] === question.answer) {
+          correct += 1;
+          sectionCorrect[question.section] += 1;
+        }
+      });
+      return { correct, sectionTotals, sectionCorrect, percent: Math.round((correct / QUESTIONS.length) * 100) };
+    }
+
+    function submitTest() {
+      state.submitted = true;
+      localStorage.removeItem(STORAGE_KEY);
+      $("submitModal").classList.add("hidden");
+      const results = calculateResults();
+      $("scorePercent").textContent = `${results.percent}%`;
+      $("scoreFraction").textContent = `${results.correct} / ${QUESTIONS.length} marks`;
+      $("scoreRing").style.setProperty("--score-angle", `${results.percent * 3.6}deg`);
+      $("resultTitle").textContent = `${state.candidate || "Candidate"}, your score is ${results.correct} out of ${QUESTIONS.length}.`;
+      $("resultCopy").textContent =
+        results.percent >= 80 ? "Excellent performance. Review the few missed items to consolidate your understanding." :
+        results.percent >= 60 ? "Good work. Use the answer review to focus on the topics that need reinforcement." :
+        results.percent >= 50 ? "You have a workable foundation. A targeted review of the missed questions will help." :
+        "Use the detailed answer review as a study guide, then retake the assessment when ready.";
+
+      const sectionNames = { A: "Assertion & Reason", B: "Multiple Choice", C: "Multiple Completion" };
+      $("breakdown").innerHTML = "";
+      ["A", "B", "C"].forEach((section) => {
+        const card = document.createElement("div");
+        card.className = "breakdown-card";
+        const label = document.createElement("span");
+        label.textContent = `Section ${section} · ${sectionNames[section]}`;
+        const score = document.createElement("strong");
+        score.textContent = `${results.sectionCorrect[section]} / ${results.sectionTotals[section]}`;
+        card.append(label, score);
+        $("breakdown").appendChild(card);
+      });
+
+      $("reviewList").innerHTML = "";
+      $("reviewTitle").classList.add("hidden");
+      showScreen(resultsScreen);
+    }
+
+    function answerText(question, key) {
+      if (!key) return "No answer selected";
+      const choice = question.choices.find((item) => item.key === key);
+      return choice ? `${key}. ${choice.text}` : key;
+    }
+
+    function renderReview(mode) {
+      const list = $("reviewList");
+      list.innerHTML = "";
+      const visible = QUESTIONS.filter((question) => {
+        const correct = state.answers[question.number] === question.answer;
+        return mode === "all" || !correct;
+      });
+
+      visible.forEach((question) => {
+        const isCorrect = state.answers[question.number] === question.answer;
+        const item = document.createElement("article");
+        item.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
+
+        const head = document.createElement("div");
+        head.className = "review-head";
+        const title = document.createElement("strong");
+        title.textContent = `Question ${question.number} · Section ${question.section}`;
+        const status = document.createElement("span");
+        status.className = "review-status";
+        status.textContent = isCorrect ? "Correct" : "Incorrect";
+        head.append(title, status);
+
+        const prompt = document.createElement("p");
+        prompt.className = "review-prompt";
+        prompt.textContent = question.prompt;
+
+        const selected = document.createElement("div");
+        selected.className = "review-answer";
+        selected.innerHTML = `<b>Your answer:</b> ${escapeHtml(answerText(question, state.answers[question.number]))}`;
+
+        const correctAnswer = document.createElement("div");
+        correctAnswer.className = "review-answer";
+        correctAnswer.innerHTML = `<b>Correct answer:</b> ${escapeHtml(answerText(question, question.answer))}`;
+
+        item.append(head, prompt, selected, correctAnswer);
+        list.appendChild(item);
+      });
+
+      $("reviewTitle").textContent = mode === "all" ? "Review all answers" : "Review incorrect answers";
+      $("reviewTitle").classList.remove("hidden");
+      $("reviewTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function beginTest(resume = false) {
+      if (!resume) {
+        state.candidate = $("candidateName").value.trim() || "Candidate";
+        state.current = 0;
+        state.answers = {};
+        state.flagged = {};
+        state.submitted = false;
+      }
+      saveState();
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    $("startButton").addEventListener("click", () => beginTest(false));
+    $("resumeButton").addEventListener("click", () => beginTest(true));
+    $("previousButton").addEventListener("click", () => {
+      if (state.current > 0) {
+        state.current -= 1;
+        saveState();
+        renderQuestion();
+      }
+    });
+    $("nextButton").addEventListener("click", goNext);
+    $("flagButton").addEventListener("click", () => {
+      const number = QUESTIONS[state.current].number;
+      if (state.flagged[number]) delete state.flagged[number];
+      else state.flagged[number] = true;
+      saveState();
+      renderQuestion();
+    });
+    $("submitButton").addEventListener("click", openSubmitModal);
+    $("cancelSubmitButton").addEventListener("click", () => $("submitModal").classList.add("hidden"));
+    $("confirmSubmitButton").addEventListener("click", submitTest);
+    $("reviewWrongButton").addEventListener("click", () => renderReview("wrong"));
+    $("reviewAllButton").addEventListener("click", () => renderReview("all"));
+    $("printButton").addEventListener("click", () => window.print());
+    $("retakeButton").addEventListener("click", () => {
+      state.current = 0;
+      state.answers = {};
+      state.flagged = {};
+      state.submitted = false;
+      $("candidateName").value = state.candidate === "Candidate" ? "" : state.candidate;
+      showScreen(startScreen);
+    });
+
+    if (loadSavedState()) {
+      $("candidateName").value = state.candidate === "Candidate" ? "" : state.candidate;
+      $("resumeButton").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
