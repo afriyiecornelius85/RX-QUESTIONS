@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rx 27 Administrator Dashboard</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --navy: #183153;
+      --blue: #245b92;
+      --teal: #147d7a;
+      --line: #d7e0e8;
+      --soft: #f6f8fb;
+      --paper: #fff;
+      --canvas: #eef3f7;
+      --good: #157347;
+      --good-bg: #eaf7ef;
+      --warn: #9a6700;
+      --warn-bg: #fff7df;
+      --shadow: 0 16px 40px rgba(24, 49, 83, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, rgba(36,91,146,.12), transparent 32rem), var(--canvas);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .shell { width: min(1180px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 50px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: var(--navy); font-weight: 800; }
+    .mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; color: white; background: linear-gradient(135deg, var(--blue), var(--teal)); }
+    .mark svg { display: block; width: 26px; height: 26px; }
+    .panel { border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
+    .login { width: min(460px, 100%); margin: 10vh auto 0; padding: 34px; }
+    .eyebrow { color: var(--teal); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; color: var(--navy); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; }
+    p { color: var(--muted); line-height: 1.5; }
+    label { display: block; margin: 22px 0 8px; color: var(--navy); font-weight: 700; }
+    input, select { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #bdcad7; border-radius: 11px; background: white; outline: none; }
+    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(36,91,146,.12); }
+    .primary, .secondary { min-height: 44px; padding: 10px 16px; border-radius: 11px; font-weight: 700; }
+    .primary { border: 0; color: white; background: linear-gradient(135deg, var(--blue), var(--teal)); }
+    .secondary { border: 1px solid var(--line); color: var(--navy); background: white; }
+    .login .primary { width: 100%; margin-top: 14px; }
+    .error { min-height: 22px; margin-top: 10px; color: #b42318; font-size: .9rem; }
+    .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .topbar h1 { margin-top: 4px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat { padding: 18px; }
+    .stat span { display: block; color: var(--muted); font-size: .82rem; }
+    .stat strong { display: block; margin-top: 5px; color: var(--navy); font-size: 1.65rem; }
+    .toolbar { display: grid; grid-template-columns: minmax(220px, 1fr) 190px 150px; gap: 10px; padding: 16px; margin-bottom: 14px; }
+    .table-panel { overflow: hidden; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 880px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); background: var(--soft); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+    tbody tr:hover { background: #fafcfd; }
+    .name { color: var(--navy); font-weight: 700; }
+    .badge { display: inline-flex; padding: 4px 9px; border-radius: 99px; font-size: .76rem; font-weight: 800; }
+    .complete { color: var(--good); background: var(--good-bg); }
+    .active { color: var(--warn); background: var(--warn-bg); }
+    .stale { color: var(--muted); background: #eef1f4; }
+    .score { color: var(--navy); font-weight: 800; }
+    .empty { padding: 36px; color: var(--muted); text-align: center; }
+    .updated { margin-top: 12px; color: var(--muted); font-size: .82rem; text-align: right; }
+    @media (max-width: 800px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .stats { grid-template-columns: 1fr; }
+      .top-actions, .top-actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M9.25 3.75h5.5v5.5h5.5v5.5h-5.5v5.5h-5.5v-5.5h-5.5v-5.5h5.5z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span>Rx 27 Questions Bank</span>
+    </div>
+
+    <section id="loginPanel" class="panel login">
+      <div class="eyebrow">Private administrator access</div>
+      <h1>Results dashboard</h1>
+      <p>Enter the administrator password to view active candidates and completed scores.</p>
+      <form id="loginForm">
+        <label for="password">Administrator password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Open dashboard</button>
+        <div id="loginError" class="error" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Private administrator dashboard</div>
+          <h1>Candidate performance</h1>
+          <p>Active attempts update automatically. A candidate is considered active when progress was received in the last 10 minutes.</p>
+        </div>
+        <div class="top-actions">
+          <button id="refreshButton" class="primary" type="button">Refresh</button>
+          <button id="exportButton" class="secondary" type="button">Export CSV</button>
+          <button id="logoutButton" class="secondary" type="button">Log out</button>
+        </div>
+      </header>
+
+      <div class="stats">
+        <article class="panel stat"><span>Active now</span><strong id="activeStat">0</strong></article>
+        <article class="panel stat"><span>Completed</span><strong id="completedStat">0</strong></article>
+        <article class="panel stat"><span>Average mark</span><strong id="averageStat">0%</strong></article>
+        <article class="panel stat"><span>Highest mark</span><strong id="highestStat">0%</strong></article>
+      </div>
+
+      <div class="panel toolbar">
+        <input id="searchInput" type="search" placeholder="Search candidate name">
+        <select id="statusFilter">
+          <option value="all">All attempts</option>
+          <option value="active">Active now</option>
+          <option value="completed">Completed</option>
+          <option value="stale">Inactive / unfinished</option>
+        </select>
+        <select id="sortSelect">
+          <option value="recent">Most recent</option>
+          <option value="score">Highest score</option>
+          <option value="name">Candidate name</option>
+        </select>
+      </div>
+
+      <section class="panel table-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Status</th>
+                <th>Progress / score</th>
+                <th>Course</th>
+                <th>Started</th>
+                <th>Last activity</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty hidden">No attempts match this view.</div>
+      </section>
+      <div id="updatedAt" class="updated"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOKEN_KEY = "rx27AdminToken";
+    let records = [];
+    let refreshTimer;
+    const $ = (id) => document.getElementById(id);
+
+    function adminToken() {
+      return sessionStorage.getItem(TOKEN_KEY) || "";
+    }
+
+    function showDashboard() {
+      $("loginPanel").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+    }
+
+    function showLogin(message = "") {
+      clearInterval(refreshTimer);
+      sessionStorage.removeItem(TOKEN_KEY);
+      $("dashboard").classList.add("hidden");
+      $("loginPanel").classList.remove("hidden");
+      $("loginError").textContent = message;
+      $("password").focus();
+    }
+
+    async function login(password) {
+      const response = await fetch("/api/admin-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Login failed.");
+      sessionStorage.setItem(TOKEN_KEY, data.token);
+    }
+
+    async function loadResults() {
+      const response = await fetch("/api/admin-results", {
+        headers: { Authorization: `Bearer ${adminToken()}` },
+        cache: "no-store"
+      });
+      if (response.status === 401) {
+        showLogin("Your administrator session expired. Please log in again.");
+        return;
+      }
+      if (!response.ok) throw new Error("Could not load results.");
+      const data = await response.json();
+      records = data.records || [];
+      $("activeStat").textContent = data.summary.active;
+      $("completedStat").textContent = data.summary.completed;
+      $("averageStat").textContent = `${data.summary.average}%`;
+      $("highestStat").textContent = `${data.summary.highest}%`;
+      $("updatedAt").textContent = `Last refreshed: ${new Date(data.generatedAt).toLocaleString()}`;
+      renderRows();
+    }
+
+    function recordStatus(record) {
+      if (record.status === "completed") return "completed";
+      return Date.parse(record.updatedAt) >= Date.now() - 10 * 60 * 1000
+        ? "active"
+        : "stale";
+    }
+
+    function formatDate(value) {
+      return value ? new Date(value).toLocaleString() : "—";
+    }
+
+    function renderRows() {
+      const query = $("searchInput").value.trim().toLowerCase();
+      const filter = $("statusFilter").value;
+      const sort = $("sortSelect").value;
+      const visible = records.filter((record) => {
+        const status = recordStatus(record);
+        return (!query || record.candidate.toLowerCase().includes(query)) &&
+          (filter === "all" || filter === status);
+      });
+
+      visible.sort((left, right) => {
+        if (sort === "score") return (right.percentage || -1) - (left.percentage || -1);
+        if (sort === "name") return left.candidate.localeCompare(right.candidate);
+        return Date.parse(right.updatedAt) - Date.parse(left.updatedAt);
+      });
+
+      $("resultsBody").innerHTML = "";
+      visible.forEach((record) => {
+        const status = recordStatus(record);
+        const row = document.createElement("tr");
+        const score = record.status === "completed"
+          ? `${record.score}/${record.totalQuestions} (${record.percentage}%)`
+          : `${record.answered}/${record.totalQuestions} answered`;
+        const labels = {
+          completed: "Completed",
+          active: "Taking test",
+          stale: "Unfinished"
+        };
+        row.innerHTML = `
+          <td class="name">${escapeHtml(record.candidate)}</td>
+          <td><span class="badge ${status}">${labels[status]}</span></td>
+          <td class="score">${score}</td>
+          <td>${escapeHtml(record.courseName)}</td>
+          <td>${formatDate(record.startedAt)}</td>
+          <td>${formatDate(record.updatedAt)}</td>`;
+        $("resultsBody").appendChild(row);
+      });
+      $("emptyState").classList.toggle("hidden", visible.length > 0);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function exportCsv() {
+      const columns = [
+        "Candidate", "Status", "Score", "Percentage", "Answered",
+        "Course", "Started", "Completed", "Last Activity"
+      ];
+      const rows = records.map((record) => [
+        record.candidate,
+        recordStatus(record),
+        record.score ?? "",
+        record.percentage ?? "",
+        record.answered,
+        record.courseName,
+        record.startedAt,
+        record.completedAt || "",
+        record.updatedAt
+      ]);
+      const csv = [columns, ...rows]
+        .map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(","))
+        .join("\r\n");
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      link.download = `rx27-results-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    $("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      $("loginError").textContent = "";
+      try {
+        await login($("password").value);
+        $("password").value = "";
+        showDashboard();
+        await loadResults();
+        refreshTimer = setInterval(() => loadResults().catch(() => {}), 20000);
+      } catch (error) {
+        $("loginError").textContent = error.message;
+      }
+    });
+    $("refreshButton").addEventListener("click", () => loadResults().catch((error) => alert(error.message)));
+    $("exportButton").addEventListener("click", exportCsv);
+    $("logoutButton").addEventListener("click", () => showLogin());
+    $("searchInput").addEventListener("input", renderRows);
+    $("statusFilter").addEventListener("change", renderRows);
+    $("sortSelect").addEventListener("change", renderRows);
+
+    if (adminToken()) {
+      showDashboard();
+      loadResults()
+        .then(() => { refreshTimer = setInterval(() => loadResults().catch(() => {}), 20000); })
+        .catch(() => showLogin("Please log in again."));
+    }
+  </script>
+</body>
+</html>

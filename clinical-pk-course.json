@@ -1,0 +1,2377 @@
+{
+  "id": "clinical-pharmacokinetics-pharmacogenomics",
+  "title": "Clinical Pharmacokinetics & Pharmacogenomics",
+  "shortTitle": "Clinical PK & PGx",
+  "icon": "PK",
+  "statusLabel": "75 questions",
+  "description": "Case calculations, typed final answers, objective questions, and integration items with instant scoring.",
+  "startEyebrow": "Interactive pharmacokinetics assessment",
+  "startLead": "Work through calculation cases and objective questions. Numeric final answers are accepted within reasonable rounding tolerance.",
+  "features": [
+    {
+      "value": "42",
+      "label": "case calculation answers"
+    },
+    {
+      "value": "8",
+      "label": "Assertion & Reason questions"
+    },
+    {
+      "value": "12",
+      "label": "single-best-answer questions"
+    },
+    {
+      "value": "13",
+      "label": "completion and advanced items"
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q1(a). Calculate k and t1/2 for Patient A and Patient B using first-order elimination.",
+      "expected": "Patient A: k = 0.2483 hr^-1, t1/2 = 2.8 hr. Patient B: k = 0.0786 hr^-1, t1/2 = 8.8 hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Patient A k",
+            "value": 0.2483,
+            "tolerance": 0.01
+          },
+          {
+            "label": "Patient A t1/2",
+            "value": 2.8,
+            "tolerance": 0.2
+          },
+          {
+            "label": "Patient B k",
+            "value": 0.0786,
+            "tolerance": 0.006
+          },
+          {
+            "label": "Patient B t1/2",
+            "value": 8.8,
+            "tolerance": 0.5
+          }
+        ]
+      },
+      "context": [
+        "An antibiotic follows first-order elimination kinetics and is administered as a single 500 mg IV bolus dose to two patients. Patient A has normal renal function; Patient B has chronic renal disease.",
+        "Both patients received 500 mg IV and both have Cp0 = 25.0 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "Patient A Cp (mg/L)",
+          "Patient B Cp (mg/L)"
+        ],
+        "rows": [
+          [
+            "0",
+            "25.0",
+            "25.0"
+          ],
+          [
+            "2",
+            "15.3",
+            "21.0"
+          ],
+          [
+            "6",
+            "5.7",
+            "15.3"
+          ],
+          [
+            "10",
+            "2.1",
+            "11.2"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q1(b). Calculate Vd and state whether the value is large or small.",
+      "expected": "Vd = 20 L. This is relatively small, suggesting distribution mainly in plasma/extracellular fluid rather than extensive tissue distribution.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Vd",
+            "value": 20,
+            "tolerance": 1
+          }
+        ]
+      },
+      "context": [
+        "An antibiotic follows first-order elimination kinetics and is administered as a single 500 mg IV bolus dose to two patients. Patient A has normal renal function; Patient B has chronic renal disease.",
+        "Both patients received 500 mg IV and both have Cp0 = 25.0 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "Patient A Cp (mg/L)",
+          "Patient B Cp (mg/L)"
+        ],
+        "rows": [
+          [
+            "0",
+            "25.0",
+            "25.0"
+          ],
+          [
+            "2",
+            "15.3",
+            "21.0"
+          ],
+          [
+            "6",
+            "5.7",
+            "15.3"
+          ],
+          [
+            "10",
+            "2.1",
+            "11.2"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q1(c). Calculate CL and AUC for both patients, and confirm Patient A's AUC with Dose/CL.",
+      "expected": "Patient A: CL = 4.97 L/hr and AUC = 100.7 mg*hr/L. Patient B: CL = 1.57 L/hr and AUC = 318.1 mg*hr/L.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Patient A CL",
+            "value": 4.97,
+            "tolerance": 0.15
+          },
+          {
+            "label": "Patient A AUC",
+            "value": 100.7,
+            "tolerance": 3
+          },
+          {
+            "label": "Patient B CL",
+            "value": 1.57,
+            "tolerance": 0.08
+          },
+          {
+            "label": "Patient B AUC",
+            "value": 318.1,
+            "tolerance": 8
+          }
+        ]
+      },
+      "context": [
+        "An antibiotic follows first-order elimination kinetics and is administered as a single 500 mg IV bolus dose to two patients. Patient A has normal renal function; Patient B has chronic renal disease.",
+        "Both patients received 500 mg IV and both have Cp0 = 25.0 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "Patient A Cp (mg/L)",
+          "Patient B Cp (mg/L)"
+        ],
+        "rows": [
+          [
+            "0",
+            "25.0",
+            "25.0"
+          ],
+          [
+            "2",
+            "15.3",
+            "21.0"
+          ],
+          [
+            "6",
+            "5.7",
+            "15.3"
+          ],
+          [
+            "10",
+            "2.1",
+            "11.2"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q1(d). Calculate the renal rate constant, non-renal rate constant, and Patient B residual kidney function.",
+      "expected": "Normal renal k_e = 0.1490 hr^-1 and non-renal k_m = 0.0993 hr^-1. Patient B renal elimination is essentially near zero, so KF is approximately 0.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "renal k_e",
+            "value": 0.149,
+            "tolerance": 0.01
+          },
+          {
+            "label": "non-renal k_m",
+            "value": 0.0993,
+            "tolerance": 0.01
+          },
+          {
+            "label": "KF",
+            "value": 0,
+            "tolerance": 0.05
+          }
+        ]
+      },
+      "context": [
+        "An antibiotic follows first-order elimination kinetics and is administered as a single 500 mg IV bolus dose to two patients. Patient A has normal renal function; Patient B has chronic renal disease.",
+        "Both patients received 500 mg IV and both have Cp0 = 25.0 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "Patient A Cp (mg/L)",
+          "Patient B Cp (mg/L)"
+        ],
+        "rows": [
+          [
+            "0",
+            "25.0",
+            "25.0"
+          ],
+          [
+            "2",
+            "15.3",
+            "21.0"
+          ],
+          [
+            "6",
+            "5.7",
+            "15.3"
+          ],
+          [
+            "10",
+            "2.1",
+            "11.2"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "written_answer",
+      "prompt": "Q1(e). Explain why Patient B requires a lower dose or longer dosing interval than Patient A.",
+      "expected": "Renal disease reduces clearance, prolongs half-life, and increases the risk of accumulation/toxicity at the original dose.",
+      "grading": {
+        "mode": "typed",
+        "minLength": 10
+      },
+      "context": [
+        "An antibiotic follows first-order elimination kinetics and is administered as a single 500 mg IV bolus dose to two patients. Patient A has normal renal function; Patient B has chronic renal disease.",
+        "Both patients received 500 mg IV and both have Cp0 = 25.0 mg/L."
+      ]
+    },
+    {
+      "number": 6,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q2(a). Calculate t1/2 and CL, and interpret the Vd.",
+      "expected": "t1/2 = 12 hr; CL = 3.47 L/hr; Vd = 60 L suggests extensive tissue distribution.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "t1/2",
+            "value": 12,
+            "tolerance": 0.5
+          },
+          {
+            "label": "CL",
+            "value": 3.47,
+            "tolerance": 0.15
+          }
+        ]
+      },
+      "context": [
+        "An antiarrhythmic drug is to be initiated in a critically ill patient who needs an immediate therapeutic effect.",
+        "Given: Vd = 60 L in a 70-kg patient; k = 0.0578 hr^-1; therapeutic range = 4-10 mg/L; oral bioavailability F = 0.75."
+      ]
+    },
+    {
+      "number": 7,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q2(b). Calculate the IV loading dose and oral loading dose for a target Cp of 8 mg/L.",
+      "expected": "IV loading dose = 480 mg. Oral loading dose = 640 mg because F = 0.75.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "IV loading dose",
+            "value": 480,
+            "tolerance": 10
+          },
+          {
+            "label": "oral loading dose",
+            "value": 640,
+            "tolerance": 15
+          }
+        ]
+      },
+      "context": [
+        "An antiarrhythmic drug is to be initiated in a critically ill patient who needs an immediate therapeutic effect.",
+        "Given: Vd = 60 L in a 70-kg patient; k = 0.0578 hr^-1; therapeutic range = 4-10 mg/L; oral bioavailability F = 0.75."
+      ]
+    },
+    {
+      "number": 8,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q2(c). Determine the time to steady state without a loading dose.",
+      "expected": "Steady state takes about 5 half-lives, so 5 x 12 hr = 60 hr. A loading dose is justified because the patient needs immediate effect.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "time to steady state",
+            "value": 60,
+            "tolerance": 3
+          }
+        ]
+      },
+      "context": [
+        "An antiarrhythmic drug is to be initiated in a critically ill patient who needs an immediate therapeutic effect.",
+        "Given: Vd = 60 L in a 70-kg patient; k = 0.0578 hr^-1; therapeutic range = 4-10 mg/L; oral bioavailability F = 0.75."
+      ]
+    },
+    {
+      "number": 9,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q2(d). Calculate the infusion rate K0 needed to maintain Cpss = 8 mg/L.",
+      "expected": "K0 = CL x Cpss = 3.47 x 8 = 27.8 mg/hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "K0",
+            "value": 27.8,
+            "tolerance": 1
+          }
+        ]
+      },
+      "context": [
+        "An antiarrhythmic drug is to be initiated in a critically ill patient who needs an immediate therapeutic effect.",
+        "Given: Vd = 60 L in a 70-kg patient; k = 0.0578 hr^-1; therapeutic range = 4-10 mg/L; oral bioavailability F = 0.75."
+      ]
+    },
+    {
+      "number": 10,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q2(e). Calculate the IV maintenance dose every 12 hr plus Cpmax,ss and Cpmin,ss.",
+      "expected": "Maintenance dose = 333 mg. Cpmax,ss = 11.1 mg/L and Cpmin,ss = 5.55 mg/L. Peak is above the 4-10 mg/L range, so adjustment is needed.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "maintenance dose",
+            "value": 333,
+            "tolerance": 10
+          },
+          {
+            "label": "Cpmax",
+            "value": 11.1,
+            "tolerance": 0.5
+          },
+          {
+            "label": "Cpmin",
+            "value": 5.55,
+            "tolerance": 0.35
+          }
+        ]
+      },
+      "context": [
+        "An antiarrhythmic drug is to be initiated in a critically ill patient who needs an immediate therapeutic effect.",
+        "Given: Vd = 60 L in a 70-kg patient; k = 0.0578 hr^-1; therapeutic range = 4-10 mg/L; oral bioavailability F = 0.75."
+      ]
+    },
+    {
+      "number": 11,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(a). Calculate k using t1 = 2 hr, Cp = 25.0 mg/L and t2 = 8 hr, Cp = 5.4 mg/L.",
+      "expected": "k = 0.2554 hr^-1.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "k",
+            "value": 0.2554,
+            "tolerance": 0.01
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(b). Calculate t1/2.",
+      "expected": "t1/2 = 2.71 hr, approximately 2.7 hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "t1/2",
+            "value": 2.7,
+            "tolerance": 0.2
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(c). Extrapolate Cp0 using Ct = Cp0*e^(-kt).",
+      "expected": "Cp0 = 41.7 mg/L.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Cp0",
+            "value": 41.7,
+            "tolerance": 1.5
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(d). Calculate Vd from Cp0 and the 500 mg dose, then compare with the given Vd.",
+      "expected": "Vd = 12.0 L from Cp0. This is not consistent with the given Vd = 40 L, so the given Vd is used for later dosing calculations.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Vd",
+            "value": 12.0,
+            "tolerance": 0.8
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(e). Calculate total body clearance and AUC0-infinity for the IV bolus dose.",
+      "expected": "CL = 10.22 L/hr and AUC = 48.9 mg*hr/L.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "CL",
+            "value": 10.22,
+            "tolerance": 0.4
+          },
+          {
+            "label": "AUC",
+            "value": 48.9,
+            "tolerance": 2
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(f). Express Cp at t = 10 hr as a decimal and log(Cp).",
+      "expected": "Cp(10) = 3.22 mg/L; log10(Cp) = 0.508; Cp = 10^0.508.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Cp at 10 hr",
+            "value": 3.22,
+            "tolerance": 0.2
+          },
+          {
+            "label": "log Cp",
+            "value": 0.508,
+            "tolerance": 0.05
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(g). Calculate renal k_r and non-renal k_m from the overall k.",
+      "expected": "k_r = 0.1916 hr^-1 and k_m = 0.0639 hr^-1.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "k_r",
+            "value": 0.1916,
+            "tolerance": 0.01
+          },
+          {
+            "label": "k_m",
+            "value": 0.0639,
+            "tolerance": 0.006
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 18,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(h). Calculate kidney function KF.",
+      "expected": "KF = 40/120 = 0.333.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "KF",
+            "value": 0.333,
+            "tolerance": 0.04
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(i). Calculate adjusted k_patient and adjusted t1/2.",
+      "expected": "k_patient = 0.1277 hr^-1 and t1/2 = 5.43 hr, approximately 5.4 hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "k_patient",
+            "value": 0.1277,
+            "tolerance": 0.008
+          },
+          {
+            "label": "adjusted t1/2",
+            "value": 5.4,
+            "tolerance": 0.3
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 20,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(j). Recalculate CL(patient) and AUC(patient) for the same 500 mg IV dose.",
+      "expected": "CL(patient) = 5.11 L/hr and AUC(patient) = 97.8 mg*hr/L.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "CL patient",
+            "value": 5.11,
+            "tolerance": 0.25
+          },
+          {
+            "label": "AUC patient",
+            "value": 97.8,
+            "tolerance": 4
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ],
+      "dataTable": {
+        "headers": [
+          "Time (hr)",
+          "1",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "Cp (mg/L)",
+            "32.3",
+            "25.0",
+            "15.0",
+            "9.0",
+            "5.4"
+          ]
+        ]
+      }
+    },
+    {
+      "number": 21,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(k). Calculate the IV loading dose to immediately achieve Cp = 10 mg/L.",
+      "expected": "IV loading dose = 400 mg.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "IV loading dose",
+            "value": 400,
+            "tolerance": 10
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 22,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(l). Calculate the IV maintenance dose for tau = 8 hr targeting Cpss,avg = 10 mg/L.",
+      "expected": "IV maintenance dose = 408.8 mg, approximately 409 mg every 8 hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "maintenance dose",
+            "value": 409,
+            "tolerance": 12
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 23,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(m). Calculate Cpmax,ss and Cpmin,ss for the IV bolus regimen.",
+      "expected": "Cpmax,ss = 16.0 mg/L and Cpmin,ss = 5.76 mg/L. The trough is slightly below 6 mg/L, so a shorter interval or slight dose increase may be needed.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Cpmax",
+            "value": 16.0,
+            "tolerance": 0.6
+          },
+          {
+            "label": "Cpmin",
+            "value": 5.76,
+            "tolerance": 0.35
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 24,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(n). Express the dose adjustment ratio new dose/original dose.",
+      "expected": "409/400 = 1.02, essentially dose-equivalent, though TDM is still advisable.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "dose ratio",
+            "value": 1.02,
+            "tolerance": 0.08
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 25,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(o). Calculate the infusion rate K0 required for Cpss = 10 mg/L.",
+      "expected": "K0 = 51.1 mg/hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "K0",
+            "value": 51.1,
+            "tolerance": 2
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 26,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(p). Calculate Cp during infusion at t = 2 hr, 5 hr, and 10 hr.",
+      "expected": "Cp(2 hr) = 2.26 mg/L; Cp(5 hr) = 4.72 mg/L; Cp(10 hr) = 7.21 mg/L.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Cp at 2 hr",
+            "value": 2.26,
+            "tolerance": 0.2
+          },
+          {
+            "label": "Cp at 5 hr",
+            "value": 4.72,
+            "tolerance": 0.3
+          },
+          {
+            "label": "Cp at 10 hr",
+            "value": 7.21,
+            "tolerance": 0.4
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 27,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(q). Calculate the time required to reach 90% of Cpss.",
+      "expected": "t90% = 3.32 x 5.43 = 18.0 hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "t90",
+            "value": 18.0,
+            "tolerance": 1
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 28,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "written_answer",
+      "prompt": "Q3(r). What single change would double Cpss without altering the drug or patient physiology?",
+      "expected": "Double the infusion rate K0; since Cpss = K0/CL, doubling K0 doubles Cpss.",
+      "grading": {
+        "mode": "typed",
+        "minLength": 10
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 29,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(s). Calculate AUC0-infinity after a 500 mg oral dose and compare with the IV AUC.",
+      "expected": "AUC_oral = 78.3 mg*hr/L. AUC_IV = 97.8 mg*hr/L, so F = 78.3/97.8 = 0.80.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "oral AUC",
+            "value": 78.3,
+            "tolerance": 3
+          },
+          {
+            "label": "IV AUC",
+            "value": 97.8,
+            "tolerance": 4
+          },
+          {
+            "label": "F",
+            "value": 0.8,
+            "tolerance": 0.06
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 30,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(t). Calculate tmax after the oral dose.",
+      "expected": "tmax = 2.09 hr, approximately 2.1 hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "tmax",
+            "value": 2.1,
+            "tolerance": 0.2
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 31,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(u). Calculate the oral maintenance dose for Cpavg,ss = 10 mg/L with tau = 12 hr.",
+      "expected": "Oral maintenance dose = 766.5 mg, approximately 767 mg.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "oral maintenance dose",
+            "value": 767,
+            "tolerance": 20
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 32,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Q3(v). Calculate the oral loading dose required to immediately achieve Cp = 10 mg/L.",
+      "expected": "Oral loading dose = 500 mg.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "oral loading dose",
+            "value": 500,
+            "tolerance": 12
+          }
+        ]
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "number": 33,
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "written_answer",
+      "prompt": "Q3(w). Does increasing the oral dose by 50% speed up the response? Explain briefly.",
+      "expected": "Increasing the dose by 50% increases steady-state concentration by 50%; it does not speed up time to steady state, which depends on half-life. A loading dose is needed for faster target concentrations.",
+      "grading": {
+        "mode": "typed",
+        "minLength": 10
+      },
+      "context": [
+        "PHARMAZONE is a broad-spectrum antibiotic eliminated by both the kidney and liver. A 500 mg IV bolus characterisation dose is given to a 70 kg patient with moderate renal impairment.",
+        "Additional parameters: Vd = 40 L; 75% renal / 25% non-renal elimination; normal CrCL = 120 mL/min; patient CrCL = 40 mL/min; oral F = 0.80; ka = 1.2 hr^-1; therapeutic range = 6-20 mg/L."
+      ]
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q1(a). What is the plasma half-life of procainamide?",
+      "context": [
+        "Exam Question 1: After IV administration of 500 mg procainamide to a patient, the plasma concentration-time profile is Cp = 5e^(-0.2t). The area under the curve (AUC) is 25 mg.hr/L.",
+        "From the equation, C0 = 5 mg/L and k = 0.2 hr^-1."
+      ],
+      "expected": "t1/2 = 0.693 / k = 0.693 / 0.2 = 3.47 hours.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Half-life",
+            "value": 3.47,
+            "tolerance": 0.2
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 34
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q1(b). Calculate the volume of distribution of procainamide.",
+      "context": [
+        "Exam Question 1: After IV administration of 500 mg procainamide to a patient, the plasma concentration-time profile is Cp = 5e^(-0.2t). The area under the curve (AUC) is 25 mg.hr/L.",
+        "From the equation, C0 = 5 mg/L and k = 0.2 hr^-1."
+      ],
+      "expected": "Vd = Dose / C0 = 500 mg / 5 mg/L = 100 L.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Volume of distribution",
+            "value": 100,
+            "tolerance": 5
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 35
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q1(c). What is the total body clearance of procainamide in this patient?",
+      "context": [
+        "Exam Question 1: After IV administration of 500 mg procainamide to a patient, the plasma concentration-time profile is Cp = 5e^(-0.2t). The area under the curve (AUC) is 25 mg.hr/L.",
+        "From the equation, C0 = 5 mg/L and k = 0.2 hr^-1."
+      ],
+      "expected": "CL = Dose / AUC = 500 mg / 25 mg.hr/L = 20 L/hr. This also agrees with CL = k x Vd = 0.2 x 100 = 20 L/hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Clearance",
+            "value": 20,
+            "tolerance": 1
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 36
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q2(a). What will the elimination rate be during the infusion at steady state?",
+      "context": [
+        "Exam Question 2: A patient received an anti-asthmatic medication as a 200 mg IV loading dose followed immediately by a constant IV infusion of 70 mg/hr for 5 days.",
+        "After termination of the infusion, it took 6 hours for 75% of the drug to be eliminated. Vd = 30 L."
+      ],
+      "expected": "At steady state, input equals output, so the elimination rate is the infusion rate: 70 mg/hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Elimination rate",
+            "value": 70,
+            "tolerance": 3
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 37
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q2(b). What is the elimination rate constant of this drug?",
+      "context": [
+        "Exam Question 2: A patient received an anti-asthmatic medication as a 200 mg IV loading dose followed immediately by a constant IV infusion of 70 mg/hr for 5 days.",
+        "After termination of the infusion, it took 6 hours for 75% of the drug to be eliminated. Vd = 30 L."
+      ],
+      "expected": "75% eliminated means 25% remains after 6 hours: 0.25 = e^(-k x 6). Therefore k = ln(4) / 6 = 0.231 hr^-1.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Elimination rate constant",
+            "value": 0.231,
+            "tolerance": 0.015
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 38
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q2(c). What is the time to reach steady state if no loading dose was administered?",
+      "context": [
+        "Exam Question 2: A patient received an anti-asthmatic medication as a 200 mg IV loading dose followed immediately by a constant IV infusion of 70 mg/hr for 5 days.",
+        "After termination of the infusion, it took 6 hours for 75% of the drug to be eliminated. Vd = 30 L."
+      ],
+      "expected": "t1/2 = 0.693 / 0.231 = about 3 hours. Steady state is reached in about 4-5 half-lives, so tss is about 12-15 hours.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Time to steady state",
+            "value": 13.5,
+            "tolerance": 2.0
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 39
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "written_answer",
+      "prompt": "Exam Q3(a). What is meant by a loading dose?",
+      "context": [
+        "Exam Question 3: A 65-year-old man is prescribed Drug X for long-term management of a heart condition.",
+        "Target steady-state plasma concentration = 10 mg/L; half-life = 18 hours; dosing interval = 24 hours; F = 1; Vd = 40 L. Assume first-order kinetics."
+      ],
+      "expected": "A loading dose is a higher initial dose given at the start of therapy to rapidly achieve the target therapeutic or steady-state plasma concentration. It is commonly calculated as DL = Vd x Ctarget when F = 1.",
+      "grading": {
+        "mode": "typed",
+        "minLength": 20
+      },
+      "source": "exam_questions.docx",
+      "number": 40
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q3(b). Calculate the maintenance dose needed to maintain the target concentration at steady state.",
+      "context": [
+        "Exam Question 3: A 65-year-old man is prescribed Drug X for long-term management of a heart condition.",
+        "Target steady-state plasma concentration = 10 mg/L; half-life = 18 hours; dosing interval = 24 hours; F = 1; Vd = 40 L. Assume first-order kinetics."
+      ],
+      "expected": "k = 0.693 / 18 = 0.0385 hr^-1. Fraction eliminated over 24 hours = 1 - e^(-0.0385 x 24) = 0.603. Maintenance dose = Css x Vd x fraction eliminated = 10 x 40 x 0.603 = 241.2 mg/day.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Maintenance dose",
+            "value": 241.2,
+            "tolerance": 12
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 41
+    },
+    {
+      "section": "CALC",
+      "sectionTitle": "Case Calculations",
+      "type": "short_answer",
+      "prompt": "Exam Q3(c). Calculate the clearance of Drug X in this patient.",
+      "context": [
+        "Exam Question 3: A 65-year-old man is prescribed Drug X for long-term management of a heart condition.",
+        "Target steady-state plasma concentration = 10 mg/L; half-life = 18 hours; dosing interval = 24 hours; F = 1; Vd = 40 L. Assume first-order kinetics."
+      ],
+      "expected": "CL = k x Vd = 0.0385 x 40 = 1.54 L/hr.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Clearance",
+            "value": 1.54,
+            "tolerance": 0.1
+          }
+        ]
+      },
+      "source": "exam_questions.docx",
+      "number": 42
+    },
+    {
+      "number": 43,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: First-order elimination kinetics produces a straight line when log(Cp) is plotted against time.\nREASON: In first-order kinetics the rate of elimination is constant, independent of concentration.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "C",
+      "expected": "✔ Answer: C — Assertion TRUE; Reason FALSE\nExplanation: The log-linear plot is indeed straight for first-order kinetics (assertion is TRUE). However, the reason is WRONG: it is zero-order kinetics that has a constant rate independent of concentration. First-order kinetics has a rate PROPORTIONAL to concentration — a constant FRACTION (not amount) is eliminated per unit time.",
+      "explanation": "✔ Answer: C — Assertion TRUE; Reason FALSE\nThe log-linear plot is indeed straight for first-order kinetics (assertion is TRUE). However, the reason is WRONG: it is zero-order kinetics that has a constant rate independent of concentration. First-order kinetics has a rate PROPORTIONAL to concentration — a constant FRACTION (not amount) is eliminated per unit time."
+    },
+    {
+      "number": 44,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: The volume of distribution (Vd) is an independent pharmacokinetic parameter.\nREASON: Vd does not depend directly on the elimination rate constant or half-life.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nExplanation: Vd is determined by physicochemical drug properties and patient characteristics (protein binding, tissue affinity), not by elimination processes. Hence it is independent, and the reason correctly explains why.",
+      "explanation": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nVd is determined by physicochemical drug properties and patient characteristics (protein binding, tissue affinity), not by elimination processes. Hence it is independent, and the reason correctly explains why."
+    },
+    {
+      "number": 45,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: Total body clearance is the sum of all individual organ clearances.\nREASON: Because the kidney and liver can eliminate the same drug molecules simultaneously.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nExplanation: CL_T = CL_renal + CL_hepatic + ... The organs act in parallel on drug-containing blood, so their clearances sum. The reason correctly explains the additive nature.",
+      "explanation": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nCL_T = CL_renal + CL_hepatic + ... The organs act in parallel on drug-containing blood, so their clearances sum. The reason correctly explains the additive nature."
+    },
+    {
+      "number": 46,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: Administering a loading dose reduces the time required to reach steady-state plasma concentration.\nREASON: A loading dose increases the steady-state concentration achievable with maintenance dosing.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "C",
+      "expected": "✔ Answer: C — Assertion FALSE; Reason FALSE\nExplanation: A loading dose does NOT reduce the time to steady state (which depends only on t½, approximately 5 half-lives). It also does NOT raise the eventual steady-state concentration — that is determined solely by CL and dosing rate. A loading dose merely achieves target concentrations immediately.",
+      "explanation": "✔ Answer: C — Assertion FALSE; Reason FALSE\nA loading dose does NOT reduce the time to steady state (which depends only on t½, approximately 5 half-lives). It also does NOT raise the eventual steady-state concentration — that is determined solely by CL and dosing rate. A loading dose merely achieves target concentrations immediately."
+    },
+    {
+      "number": 47,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: A drug with a larger elimination rate constant (k) will have a shorter duration of action after a single IV dose.\nREASON: Larger k means faster drug elimination from the body.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nExplanation: k directly determines the rate of elimination (larger k = faster elimination = shorter t½ = shorter duration). The reason fully explains the assertion.",
+      "explanation": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nk directly determines the rate of elimination (larger k = faster elimination = shorter t½ = shorter duration). The reason fully explains the assertion."
+    },
+    {
+      "number": 48,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: At steady state during constant IV infusion, the rate of drug administration equals the rate of drug elimination.\nREASON: Steady state is defined as the point where plasma concentration remains constant over time.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nExplanation: By definition, when Cp is constant (steady state), dCp/dt = 0, meaning input rate = output rate (elimination rate). The relationship CL × Cpss = K₀ reflects this balance.",
+      "explanation": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nBy definition, when Cp is constant (steady state), dCp/dt = 0, meaning input rate = output rate (elimination rate). The relationship CL × Cpss = K₀ reflects this balance."
+    },
+    {
+      "number": 49,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: Pharmacokinetics (PK) and pharmacodynamics (PD) describe the same phenomenon.\nREASON: Both PK and PD are concerned with the drug concentration in plasma.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "E",
+      "expected": "✔ Answer: E — Both FALSE\nExplanation: PK describes what the body does to the drug (ADME), while PD describes what the drug does to the body (effect). They are distinct but related disciplines. PK does involve plasma concentration, but PD concerns biological effects — the reason is also imprecise and misleading.",
+      "explanation": "✔ Answer: E — Both FALSE\nPK describes what the body does to the drug (ADME), while PD describes what the drug does to the body (effect). They are distinct but related disciplines. PK does involve plasma concentration, but PD concerns biological effects — the reason is also imprecise and misleading."
+    },
+    {
+      "number": 50,
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: In chronic renal failure, the half-life of renally cleared drugs is prolonged.\nREASON: Reduced renal clearance lowers the overall elimination rate constant, thereby increasing t½.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nExplanation: t½ = 0.693 / k and k = CL / Vd. Renal failure reduces CL_renal, reducing overall CL and therefore k, which prolongs t½. The mechanism is correctly described in the reason.",
+      "explanation": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nt½ = 0.693 / k and k = CL / Vd. Renal failure reduces CL_renal, reducing overall CL and therefore k, which prolongs t½. The mechanism is correctly described in the reason."
+    },
+    {
+      "number": 51,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "After IV administration of 500 mg of a drug, the plasma concentration at time zero (Cp₀) is 10 mg/L. What is the volume of distribution?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "5 L"
+        },
+        {
+          "key": "B",
+          "text": "50 L"
+        },
+        {
+          "key": "C",
+          "text": "500 L"
+        },
+        {
+          "key": "D",
+          "text": "0.02 L"
+        }
+      ],
+      "answer": "B",
+      "expected": "✔ Answer: B — 50 L\nExplanation: Vd = Dose / Cp₀ = 500 mg / 10 mg/L = 50 L.",
+      "explanation": "✔ Answer: B — 50 L\nVd = Dose / Cp₀ = 500 mg / 10 mg/L = 50 L."
+    },
+    {
+      "number": 52,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "A drug follows zero-order kinetics. Which statement about its elimination is CORRECT?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "A constant fraction of drug is removed per unit time"
+        },
+        {
+          "key": "B",
+          "text": "The rate of elimination decreases as plasma concentration falls"
+        },
+        {
+          "key": "C",
+          "text": "The concentration–time graph on semi-log paper is linear"
+        },
+        {
+          "key": "D",
+          "text": "Elimination proceeds at a constant rate regardless of concentration"
+        }
+      ],
+      "answer": "D",
+      "expected": "✔ Answer: D\nExplanation: Zero-order kinetics: rate = k₀ (constant), independent of concentration. A is first-order. B is first-order behaviour. C is the property of first-order kinetics.",
+      "explanation": "✔ Answer: D\nZero-order kinetics: rate = k₀ (constant), independent of concentration. A is first-order. B is first-order behaviour. C is the property of first-order kinetics."
+    },
+    {
+      "number": 53,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "Which of the following PK parameters determines the TIME required to reach steady state during multiple dosing?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Volume of distribution (Vd)"
+        },
+        {
+          "key": "B",
+          "text": "Dose administered"
+        },
+        {
+          "key": "C",
+          "text": "Half-life (t½)"
+        },
+        {
+          "key": "D",
+          "text": "Bioavailability (F)"
+        }
+      ],
+      "answer": "C",
+      "expected": "✔ Answer: C — Half-life (t½)\nExplanation: Time to steady state ≈ 5 × t½, regardless of dose, Vd, or F. The dose affects the magnitude of Cpss but not the time to reach it.",
+      "explanation": "✔ Answer: C — Half-life (t½)\nTime to steady state ≈ 5 × t½, regardless of dose, Vd, or F. The dose affects the magnitude of Cpss but not the time to reach it."
+    },
+    {
+      "number": 54,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "A drug has k = 0.231 hr⁻¹. What is its half-life?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "0.231 hr"
+        },
+        {
+          "key": "B",
+          "text": "2.303 hr"
+        },
+        {
+          "key": "C",
+          "text": "3.0 hr"
+        },
+        {
+          "key": "D",
+          "text": "1.5 hr"
+        }
+      ],
+      "answer": "C",
+      "expected": "✔ Answer: C — 3.0 hr\nExplanation: t½ = 0.693 / k = 0.693 / 0.231 = 3.0 hr.",
+      "explanation": "✔ Answer: C — 3.0 hr\nt½ = 0.693 / k = 0.693 / 0.231 = 3.0 hr."
+    },
+    {
+      "number": 55,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "Which compartment in a two-compartment model includes the liver, kidneys, lungs, and heart?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Peripheral compartment"
+        },
+        {
+          "key": "B",
+          "text": "Deep compartment"
+        },
+        {
+          "key": "C",
+          "text": "Central compartment"
+        },
+        {
+          "key": "D",
+          "text": "Shallow compartment"
+        }
+      ],
+      "answer": "C",
+      "expected": "✔ Answer: C — Central compartment\nExplanation: Highly perfused organs (liver, kidneys, lungs, heart) equilibrate rapidly with plasma and are assigned to the central compartment.",
+      "explanation": "✔ Answer: C — Central compartment\nHighly perfused organs (liver, kidneys, lungs, heart) equilibrate rapidly with plasma and are assigned to the central compartment."
+    },
+    {
+      "number": 56,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "The clearance equation CL = Q × E (where Q = organ blood flow, E = extraction ratio) implies that:",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Clearance is independent of blood flow"
+        },
+        {
+          "key": "B",
+          "text": "A drug with E = 1 has clearance equal to organ blood flow (flow-limited)"
+        },
+        {
+          "key": "C",
+          "text": "A higher extraction ratio always means lower clearance"
+        },
+        {
+          "key": "D",
+          "text": "Clearance and extraction ratio are inversely proportional"
+        }
+      ],
+      "answer": "B",
+      "expected": "✔ Answer: B\nExplanation: When E = 1, all drug is extracted in a single pass, so CL = Q × 1 = Q (blood flow). Such drugs are called flow-limited or high-extraction drugs.",
+      "explanation": "✔ Answer: B\nWhen E = 1, all drug is extracted in a single pass, so CL = Q × 1 = Q (blood flow). Such drugs are called flow-limited or high-extraction drugs."
+    },
+    {
+      "number": 57,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "A patient requires an immediate therapeutic plasma concentration of 15 mg/L. Vd = 30 L. What IV loading dose is required?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "0.5 mg"
+        },
+        {
+          "key": "B",
+          "text": "450 mg"
+        },
+        {
+          "key": "C",
+          "text": "2 mg"
+        },
+        {
+          "key": "D",
+          "text": "15 mg"
+        }
+      ],
+      "answer": "B",
+      "expected": "✔ Answer: B — 450 mg\nExplanation: LD = Cp_desired × Vd = 15 mg/L × 30 L = 450 mg.",
+      "explanation": "✔ Answer: B — 450 mg\nLD = Cp_desired × Vd = 15 mg/L × 30 L = 450 mg."
+    },
+    {
+      "number": 58,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "In a one-compartment model following IV bolus administration, the slope of the log Cp vs. time graph equals:",
+      "choices": [
+        {
+          "key": "A",
+          "text": "−k / 2.303"
+        },
+        {
+          "key": "B",
+          "text": "0.693 / k"
+        },
+        {
+          "key": "C",
+          "text": "+k / 2.303"
+        },
+        {
+          "key": "D",
+          "text": "Vd / CL"
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — −k / 2.303\nExplanation: From log Cp = log Cp₀ − (k / 2.303) × t, the slope is −k / 2.303. Equivalently, the slope of ln Cp vs. t is −k.",
+      "explanation": "✔ Answer: A — −k / 2.303\nFrom log Cp = log Cp₀ − (k / 2.303) × t, the slope is −k / 2.303. Equivalently, the slope of ln Cp vs. t is −k."
+    },
+    {
+      "number": 59,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "Which of the following BEST describes the average steady-state concentration (Cpss,avg) during multiple oral dosing?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cpss,avg = CL × τ / (F × Dose)"
+        },
+        {
+          "key": "B",
+          "text": "Cpss,avg = F × Dose / (CL × τ)"
+        },
+        {
+          "key": "C",
+          "text": "Cpss,avg = Dose × k / Vd"
+        },
+        {
+          "key": "D",
+          "text": "Cpss,avg = Vd / (k × τ)"
+        }
+      ],
+      "answer": "B",
+      "expected": "✔ Answer: B — Cpss,avg = F × Dose / (CL × τ)\nExplanation: This is the fundamental equation for average steady-state concentration. It shows Cpss,avg depends on dosing rate (F × Dose / τ) and clearance.",
+      "explanation": "✔ Answer: B — Cpss,avg = F × Dose / (CL × τ)\nThis is the fundamental equation for average steady-state concentration. It shows Cpss,avg depends on dosing rate (F × Dose / τ) and clearance."
+    },
+    {
+      "number": 60,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "Phenytoin, aspirin, and ethanol are classical examples of drugs exhibiting which type of kinetics?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "First-order kinetics"
+        },
+        {
+          "key": "B",
+          "text": "Second-order kinetics"
+        },
+        {
+          "key": "C",
+          "text": "Zero-order kinetics"
+        },
+        {
+          "key": "D",
+          "text": "Michaelis-Menten saturable kinetics at high doses"
+        }
+      ],
+      "answer": "C",
+      "expected": "✔ Answer: C / D\nExplanation: At therapeutic/toxic concentrations these drugs saturate metabolic enzymes and exhibit zero-order (concentration-independent) elimination. Phenytoin and ethanol classically show Michaelis-Menten kinetics that becomes zero-order at high concentrations — both C and D are acceptable depending on context; the slides list them under zero-order applications.",
+      "explanation": "✔ Answer: C / D\nAt therapeutic/toxic concentrations these drugs saturate metabolic enzymes and exhibit zero-order (concentration-independent) elimination. Phenytoin and ethanol classically show Michaelis-Menten kinetics that becomes zero-order at high concentrations — both C and D are acceptable depending on context; the slides list them under zero-order applications.",
+      "acceptedAnswers": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "number": 61,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "A drug's Vd is 200 L in a 70-kg patient (plasma ≈ 3 L, total body water ≈ 42 L). This indicates the drug:",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Remains mainly in plasma"
+        },
+        {
+          "key": "B",
+          "text": "Distributes mainly in extracellular fluid"
+        },
+        {
+          "key": "C",
+          "text": "Distributes extensively into tissues and fat"
+        },
+        {
+          "key": "D",
+          "text": "Has very low tissue affinity"
+        }
+      ],
+      "answer": "C",
+      "expected": "✔ Answer: C — Distributes extensively into tissues and fat\nExplanation: Vd > total body water (200 L >> 42 L) is only possible if the drug avidly binds to or partitions into tissue components, giving an apparent volume far exceeding any real anatomical fluid volume.",
+      "explanation": "✔ Answer: C — Distributes extensively into tissues and fat\nVd > total body water (200 L >> 42 L) is only possible if the drug avidly binds to or partitions into tissue components, giving an apparent volume far exceeding any real anatomical fluid volume."
+    },
+    {
+      "number": 62,
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "Which formula is used to select the dosing interval (τ) when targeting specific Cpmax,ss and Cpmin,ss in multiple IV bolus therapy?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "τ = ln(Cpmax,ss / Cpmin,ss) / k"
+        },
+        {
+          "key": "B",
+          "text": "τ = 0.693 × Vd / CL"
+        },
+        {
+          "key": "C",
+          "text": "τ = Cpmin,ss × Vd / Dose"
+        },
+        {
+          "key": "D",
+          "text": "τ = F × Dose / (CL × Cpss,avg)"
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — τ = ln(Cpmax,ss / Cpmin,ss) / k\nExplanation: From Cpmin,ss = Cpmax,ss × e⁻ᵏᵗ, rearranging: kτ = ln(Cpmax,ss / Cpmin,ss), so τ = ln(Cpmax,ss / Cpmin,ss) / k.",
+      "explanation": "✔ Answer: A — τ = ln(Cpmax,ss / Cpmin,ss) / k\nFrom Cpmin,ss = Cpmax,ss × e⁻ᵏᵗ, rearranging: kτ = ln(Cpmax,ss / Cpmin,ss), so τ = ln(Cpmax,ss / Cpmin,ss) / k."
+    },
+    {
+      "number": 63,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "Which of the following are TRUE about first-order elimination kinetics? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "A constant fraction of drug is eliminated per unit time"
+        },
+        {
+          "key": "B",
+          "text": "The half-life is independent of initial concentration"
+        },
+        {
+          "key": "C",
+          "text": "The log Cp vs. time plot is linear"
+        },
+        {
+          "key": "D",
+          "text": "The rate of elimination is constant regardless of Cp"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: A: Correct — constant fraction (e.g., 50% per t½). B: Correct — t½ = 0.693/k, independent of Cp. C: Correct — defining feature of first-order kinetics. D: WRONG — that describes zero-order.",
+      "explanation": "✔ Answer: A, B, C\nA: Correct — constant fraction (e.g., 50% per t½). B: Correct — t½ = 0.693/k, independent of Cp. C: Correct — defining feature of first-order kinetics. D: WRONG — that describes zero-order."
+    },
+    {
+      "number": 64,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "Which of the following factors directly affect the average steady-state concentration (Cpss,avg) during multiple dosing? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Dose administered (D)"
+        },
+        {
+          "key": "B",
+          "text": "Total body clearance (CL)"
+        },
+        {
+          "key": "C",
+          "text": "Bioavailability (F)"
+        },
+        {
+          "key": "D",
+          "text": "Dosing interval (τ)"
+        },
+        {
+          "key": "E",
+          "text": "Volume of distribution (Vd)"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "expected": "✔ Answer: A, B, C, D\nExplanation: Cpss,avg = F × D / (CL × τ). Vd does NOT appear in this equation — it affects t½ and peak/trough fluctuations but not the average concentration.",
+      "explanation": "✔ Answer: A, B, C, D\nCpss,avg = F × D / (CL × τ). Vd does NOT appear in this equation — it affects t½ and peak/trough fluctuations but not the average concentration."
+    },
+    {
+      "number": 65,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "Clinical pharmacokinetics is used to: (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Predict plasma drug levels with any dosage regimen"
+        },
+        {
+          "key": "B",
+          "text": "Adjust drug doses in renal or hepatic disease"
+        },
+        {
+          "key": "C",
+          "text": "Evaluate bioequivalence between formulations"
+        },
+        {
+          "key": "D",
+          "text": "Eliminate the need for therapeutic drug monitoring"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: A, B, C are all recognised applications per the lecture slides. D is incorrect — PK principles actually support and guide therapeutic drug monitoring (TDM), not eliminate it.",
+      "explanation": "✔ Answer: A, B, C\nA, B, C are all recognised applications per the lecture slides. D is incorrect — PK principles actually support and guide therapeutic drug monitoring (TDM), not eliminate it."
+    },
+    {
+      "number": 66,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "A drug assigned to the PERIPHERAL compartment in a two-compartment model would typically be found in: (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Lymph fluid"
+        },
+        {
+          "key": "B",
+          "text": "Large muscle mass"
+        },
+        {
+          "key": "C",
+          "text": "Skin and subcutaneous tissue"
+        },
+        {
+          "key": "D",
+          "text": "Heart and liver"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: The peripheral compartment contains poorly perfused tissues (muscles, skin, lymph, CNS) that equilibrate slowly. Heart and liver are highly perfused and belong to the central compartment.",
+      "explanation": "✔ Answer: A, B, C\nThe peripheral compartment contains poorly perfused tissues (muscles, skin, lymph, CNS) that equilibrate slowly. Heart and liver are highly perfused and belong to the central compartment."
+    },
+    {
+      "number": 67,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "Which of the following statements about total body clearance (CL) are CORRECT? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "CL = k × Vd"
+        },
+        {
+          "key": "B",
+          "text": "CL = 0.693 × Vd / t½"
+        },
+        {
+          "key": "C",
+          "text": "CL = Rate of elimination / Cp"
+        },
+        {
+          "key": "D",
+          "text": "CL = Q × E"
+        },
+        {
+          "key": "E",
+          "text": "CL is inversely proportional to AUC after IV bolus dosing"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "expected": "✔ Answer: A, B, C, D, E\nExplanation: All five are valid expressions of clearance from the lecture slides. A (compartmental), B (derived from A and t½=0.693/k), C (physiological definition), D (organ clearance), E (AUC = Dose/CL → CL = Dose/AUC).",
+      "explanation": "✔ Answer: A, B, C, D, E\nAll five are valid expressions of clearance from the lecture slides. A (compartmental), B (derived from A and t½=0.693/k), C (physiological definition), D (organ clearance), E (AUC = Dose/CL → CL = Dose/AUC)."
+    },
+    {
+      "number": 68,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "Which of the following are applications of pharmacokinetic modelling? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Predicting tissue and plasma drug concentrations"
+        },
+        {
+          "key": "B",
+          "text": "Calculating patient-specific optimal dosing regimens"
+        },
+        {
+          "key": "C",
+          "text": "Estimating drug–drug interaction potential"
+        },
+        {
+          "key": "D",
+          "text": "Determining the primary structure of a drug molecule"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: PKs modelling addresses drug behaviour in the body (A, B, C). Determining primary molecular structure is a chemistry/pharmaceutical sciences task, not pharmacokinetics.",
+      "explanation": "✔ Answer: A, B, C\nPKs modelling addresses drug behaviour in the body (A, B, C). Determining primary molecular structure is a chemistry/pharmaceutical sciences task, not pharmacokinetics."
+    },
+    {
+      "number": 69,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "During a constant rate IV infusion, which of the following are TRUE? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "90% of steady state is reached in approximately 3.32 half-lives"
+        },
+        {
+          "key": "B",
+          "text": "Steady state concentration is directly proportional to the infusion rate"
+        },
+        {
+          "key": "C",
+          "text": "Doubling the infusion rate doubles Cpss"
+        },
+        {
+          "key": "D",
+          "text": "The time to reach steady state is shortened by doubling the infusion rate"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: A: t₉₀% ≈ 3.32 × t½ (correct). B & C: Cpss = K₀ / CL, so Cpss ∝ K₀ (correct). D: Time to SS depends only on t½ (= 0.693/k) — doubling infusion rate does NOT change t½ and thus does not change time to SS.",
+      "explanation": "✔ Answer: A, B, C\nA: t₉₀% ≈ 3.32 × t½ (correct). B & C: Cpss = K₀ / CL, so Cpss ∝ K₀ (correct). D: Time to SS depends only on t½ (= 0.693/k) — doubling infusion rate does NOT change t½ and thus does not change time to SS."
+    },
+    {
+      "number": 70,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "A patient with renal impairment is prescribed a drug that is 80% renally excreted. Compared with a healthy patient, which changes would you expect? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Prolonged half-life of the drug"
+        },
+        {
+          "key": "B",
+          "text": "Reduced total body clearance"
+        },
+        {
+          "key": "C",
+          "text": "Higher AUC after the same dose"
+        },
+        {
+          "key": "D",
+          "text": "Increased volume of distribution"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: Renal impairment reduces kᵣ, lowering overall k and CL_T → prolonged t½ (A) and reduced CL (B). Lower CL with the same dose means higher AUC = Dose/CL (C). Vd is primarily determined by drug distribution characteristics and is not directly altered by renal impairment.",
+      "explanation": "✔ Answer: A, B, C\nRenal impairment reduces kᵣ, lowering overall k and CL_T → prolonged t½ (A) and reduced CL (B). Lower CL with the same dose means higher AUC = Dose/CL (C). Vd is primarily determined by drug distribution characteristics and is not directly altered by renal impairment."
+    },
+    {
+      "number": 71,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "Which statements about loading doses are CORRECT? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "LD = Cp_desired × Vd"
+        },
+        {
+          "key": "B",
+          "text": "The oral loading dose is numerically larger than the IV loading dose when F < 1"
+        },
+        {
+          "key": "C",
+          "text": "A loading dose increases the final steady-state concentration"
+        },
+        {
+          "key": "D",
+          "text": "A loading dose is especially important for drugs with long half-lives"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "expected": "✔ Answer: A, B, D\nExplanation: A: Standard formula. B: Oral LD = IV LD / F; if F < 1 then oral LD > IV LD. D: For drugs with long t½ (e.g., amiodarone, t½ ≈ 40 days), without a LD it would take months to reach steady state. C is FALSE — LD does not affect Cpss.",
+      "explanation": "✔ Answer: A, B, D\nA: Standard formula. B: Oral LD = IV LD / F; if F < 1 then oral LD > IV LD. D: For drugs with long t½ (e.g., amiodarone, t½ ≈ 40 days), without a LD it would take months to reach steady state. C is FALSE — LD does not affect Cpss."
+    },
+    {
+      "number": 72,
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_select",
+      "prompt": "In selecting a pharmacokinetic compartment model, which factors are relevant? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "The frequency at which plasma samples are collected"
+        },
+        {
+          "key": "B",
+          "text": "The sensitivity of the analytical assay for plasma drug concentration"
+        },
+        {
+          "key": "C",
+          "text": "The physicochemical properties of the drug (e.g., lipophilicity)"
+        },
+        {
+          "key": "D",
+          "text": "The age and sex of the patient"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: According to the slides, compartment model selection depends on sample frequency, assay sensitivity, and drug physicochemical properties. Patient demographics (age, sex) influence PK parameters but are not listed as criteria for model selection per se.",
+      "explanation": "✔ Answer: A, B, C\nAccording to the slides, compartment model selection depends on sample frequency, assay sensitivity, and drug physicochemical properties. Patient demographics (age, sex) influence PK parameters but are not listed as criteria for model selection per se."
+    },
+    {
+      "number": 73,
+      "section": "ADV",
+      "sectionTitle": "Advanced Integration",
+      "type": "short_answer",
+      "prompt": "A drug (k = 0.1 hr⁻¹, Vd = 50 L) is given as a 200 mg IV bolus every 8 hours. What is the approximate Cpmax at steady state?",
+      "context": [
+        "Use the steady-state IV bolus Cpmax equation."
+      ],
+      "expected": "Cpmax,ss = 200 / [50 x (1 - e^(-0.1 x 8))] = 7.27 mg/L.",
+      "grading": {
+        "mode": "numeric",
+        "expectedNumbers": [
+          {
+            "label": "Cpmax",
+            "value": 7.27,
+            "tolerance": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "number": 74,
+      "section": "ADV",
+      "sectionTitle": "Advanced Integration",
+      "type": "assertion_reason",
+      "prompt": "ASSERTION: For drugs that follow one-compartment IV bolus kinetics, the slope of the log Cp vs. time line is −k/2.303.\nREASON: The equation log Cp = log Cp₀ − (k/2.303)t is derived by taking the log₁₀ of the integrated first-order equation.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Both statements are TRUE, and the second statement IS a correct explanation of the first."
+        },
+        {
+          "key": "B",
+          "text": "Both statements are TRUE, but the second statement is NOT a correct explanation of the first."
+        },
+        {
+          "key": "C",
+          "text": "The first statement is TRUE, but the second statement is FALSE."
+        },
+        {
+          "key": "D",
+          "text": "The first statement is FALSE, but the second statement is TRUE."
+        },
+        {
+          "key": "E",
+          "text": "Both statements are FALSE."
+        }
+      ],
+      "answer": "A",
+      "expected": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nExplanation: The integrated equation is Cp = Cp₀ × e⁻ᵏᵗ. Taking log₁₀: log Cp = log Cp₀ − (k/2.303)t. The slope (−k/2.303) follows directly from this derivation.",
+      "explanation": "✔ Answer: A — Both TRUE and Reason correctly explains Assertion\nThe integrated equation is Cp = Cp₀ × e⁻ᵏᵗ. Taking log₁₀: log Cp = log Cp₀ − (k/2.303)t. The slope (−k/2.303) follows directly from this derivation."
+    },
+    {
+      "number": 75,
+      "section": "ADV",
+      "sectionTitle": "Advanced Integration",
+      "type": "multiple_select",
+      "prompt": "Which of the following are clinical indications for therapeutic drug monitoring (TDM)? (Select ALL that apply)",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Drugs with a narrow therapeutic index"
+        },
+        {
+          "key": "B",
+          "text": "Drugs exhibiting significant inter-patient pharmacokinetic variability"
+        },
+        {
+          "key": "C",
+          "text": "Drugs for which dose titration by clinical response alone is unreliable"
+        },
+        {
+          "key": "D",
+          "text": "Drugs that always display first-order linear pharmacokinetics at all doses"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected": "✔ Answer: A, B, C\nExplanation: TDM is used when the therapeutic window is narrow (A), when patients vary widely in their PK (B), or when clinical endpoints are hard to measure (C). D is not a TDM indication — linear PK is actually a prerequisite that makes TDM calculations predictable, but it is not itself a clinical reason to perform TDM.",
+      "explanation": "✔ Answer: A, B, C\nTDM is used when the therapeutic window is narrow (A), when patients vary widely in their PK (B), or when clinical endpoints are hard to measure (C). D is not a TDM indication — linear PK is actually a prerequisite that makes TDM calculations predictable, but it is not itself a clinical reason to perform TDM."
+    }
+  ]
+}

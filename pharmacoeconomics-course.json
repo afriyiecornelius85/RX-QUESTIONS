@@ -1,0 +1,2542 @@
+{
+  "id": "pharmacoeconomics",
+  "title": "Pharmacoeconomics",
+  "shortTitle": "Pharmacoeconomics",
+  "icon": "PE",
+  "statusLabel": "70 questions",
+  "description": "Core worked pharmacoeconomics questions plus a representative sampled objective set.",
+  "startEyebrow": "Interactive pharmacoeconomics assessment",
+  "startLead": "Answer core pharmacoeconomics and sampled PHM507 objective questions. Your score is calculated after submission.",
+  "features": [
+    {
+      "value": "40",
+      "label": "worked-answer questions"
+    },
+    {
+      "value": "6",
+      "label": "Assertion & Reason sample"
+    },
+    {
+      "value": "9",
+      "label": "single-best-answer sample"
+    },
+    {
+      "value": "15",
+      "label": "multiple-completion sample"
+    }
+  ],
+  "questions": [
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following best defines pharmacoeconomics?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Analysis of clinical trials only"
+        },
+        {
+          "key": "B",
+          "text": "Comparison of drug costs and their outcome"
+        },
+        {
+          "key": "C",
+          "text": "Study of drug manufacturing costs"
+        },
+        {
+          "key": "D",
+          "text": "Study of drug side effects"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Comparison of drug costs and their outcome",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 1,
+      "number": 1
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following pharmacoeconomic analyses measures both costs and outcomes in monetary terms?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cost-Benefit Analysis"
+        },
+        {
+          "key": "B",
+          "text": "Cost-Effectiveness Analysis"
+        },
+        {
+          "key": "C",
+          "text": "Cost-Minimization Analysis"
+        },
+        {
+          "key": "D",
+          "text": "Cost-Utility Analysis"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Cost-Benefit Analysis",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 2,
+      "number": 2
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "In a Cost-Minimization Analysis, which of the following is assumed?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Costs are irrelevant"
+        },
+        {
+          "key": "B",
+          "text": "Only indirect costs are evaluated"
+        },
+        {
+          "key": "C",
+          "text": "Outcomes are equivalent"
+        },
+        {
+          "key": "D",
+          "text": "Outcomes are significantly different"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Outcomes are equivalent",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 3,
+      "number": 3
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "The cost incurred by a patient missing work due to illness is classified as...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "direct medical cost"
+        },
+        {
+          "key": "B",
+          "text": "fixed cost"
+        },
+        {
+          "key": "C",
+          "text": "indirect cost"
+        },
+        {
+          "key": "D",
+          "text": "intangible cost"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. indirect cost",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 4,
+      "number": 4
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Quality-Adjusted Life Year (QALY) combines...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "drug efficacy and cost"
+        },
+        {
+          "key": "B",
+          "text": "life expectancy and quality of life"
+        },
+        {
+          "key": "C",
+          "text": "life years and treatment cost"
+        },
+        {
+          "key": "D",
+          "text": "mortality and side effects"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. life expectancy and quality of life",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 5,
+      "number": 5
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following is an intangible cost?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cost of surgery"
+        },
+        {
+          "key": "B",
+          "text": "Cost of transportation"
+        },
+        {
+          "key": "C",
+          "text": "Loss of income"
+        },
+        {
+          "key": "D",
+          "text": "Pain and suffering"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. Pain and suffering",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 6,
+      "number": 6
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "The perspective of analysis that includes all costs and outcomes regardless of who pays, or benefits is the...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "payer perspective"
+        },
+        {
+          "key": "B",
+          "text": "hospital perspective"
+        },
+        {
+          "key": "C",
+          "text": "societal perspective"
+        },
+        {
+          "key": "D",
+          "text": "patient perspective"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. societal perspective",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 7,
+      "number": 7
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "In cost-effectiveness analysis, outcomes are expressed in...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "monetary units only"
+        },
+        {
+          "key": "B",
+          "text": "natural health units"
+        },
+        {
+          "key": "C",
+          "text": "quality of life scores"
+        },
+        {
+          "key": "D",
+          "text": "utility values"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. natural health units",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 8,
+      "number": 8
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which pharmacoeconomic method is most appropriate when comparing two drugs with equal effectiveness but different costs?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cost-Benefit Analysis"
+        },
+        {
+          "key": "B",
+          "text": "Cost-Effectiveness Analysis"
+        },
+        {
+          "key": "C",
+          "text": "Cost-Minimization Analysis"
+        },
+        {
+          "key": "D",
+          "text": "Cost-Utility Analysis"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Cost-Minimization Analysis",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 9,
+      "number": 9
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following best describes Cost-Utility Analysis (CUA)?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Incorporates patient preferences using quality of life"
+        },
+        {
+          "key": "B",
+          "text": "Measures both costs and benefits in monetary terms"
+        },
+        {
+          "key": "C",
+          "text": "Measures costs in dollars and benefits in health outcomes"
+        },
+        {
+          "key": "D",
+          "text": "Used when outcomes are equivalent"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Incorporates patient preferences using quality of life",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 10,
+      "number": 10
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which perspective is most comprehensive in pharmacoeconomic evaluations?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Government perspective"
+        },
+        {
+          "key": "B",
+          "text": "Patient perspective"
+        },
+        {
+          "key": "C",
+          "text": "Provider perspective"
+        },
+        {
+          "key": "D",
+          "text": "Societal perspective"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. Societal perspective",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 11,
+      "number": 11
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following is an example of a direct non-medical cost?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cost of medication"
+        },
+        {
+          "key": "B",
+          "text": "Cost of surgery"
+        },
+        {
+          "key": "C",
+          "text": "Lost income due to illness"
+        },
+        {
+          "key": "D",
+          "text": "Transportation to the hospital"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. Transportation to the hospital",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 12,
+      "number": 12
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which is the most appropriate method for comparing two equally effective generic drugs with different prices?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Budget Impact Analysis"
+        },
+        {
+          "key": "B",
+          "text": "Cost-Benefit Analysis"
+        },
+        {
+          "key": "C",
+          "text": "Cost-Minimization Analysis"
+        },
+        {
+          "key": "D",
+          "text": "Cost-Utility Analysis"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Cost-Minimization Analysis",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 13,
+      "number": 13
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "A high ICER indicates that a treatment is:",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cheap"
+        },
+        {
+          "key": "B",
+          "text": "Equivalent in cost"
+        },
+        {
+          "key": "C",
+          "text": "Less cost-effective"
+        },
+        {
+          "key": "D",
+          "text": "Very cost-effective"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Less cost-effective",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 14,
+      "number": 14
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following analyses uses utility weights to adjust health outcomes?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "CBA"
+        },
+        {
+          "key": "B",
+          "text": "CEA"
+        },
+        {
+          "key": "C",
+          "text": "CMA"
+        },
+        {
+          "key": "D",
+          "text": "CUA"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. CUA",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 15,
+      "number": 15
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "What does the term “incremental” refer to in ICER?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Total cost of two interventions from patient perspectives"
+        },
+        {
+          "key": "B",
+          "text": "Difference in costs and effects between two interventions"
+        },
+        {
+          "key": "C",
+          "text": "The average cost per quality adjusted life years"
+        },
+        {
+          "key": "D",
+          "text": "Lifetime cost associated with an intervention"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Difference in costs and effects between two interventions",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 16,
+      "number": 16
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "QALYs can best be described as...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "The total cost of a patient’s life"
+        },
+        {
+          "key": "B",
+          "text": "Adjusted cost per dose"
+        },
+        {
+          "key": "C",
+          "text": "Life years adjusted for quality"
+        },
+        {
+          "key": "D",
+          "text": "Utility cost of drugs"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Life years adjusted for quality",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 17,
+      "number": 17
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following would most likely require a cost-utility analysis?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Assessing cost of expired and obsolete medicines"
+        },
+        {
+          "key": "B",
+          "text": "Comparing two antibiotics with same cure rate"
+        },
+        {
+          "key": "C",
+          "text": "Evaluating a cancer drug improving survival and quality of life"
+        },
+        {
+          "key": "D",
+          "text": "Evaluating drug prices in different countries"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Evaluating a cancer drug improving survival and quality of life",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 18,
+      "number": 18
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following best defines “utility” in pharmacoeconomics?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "A preference-based measure of health state"
+        },
+        {
+          "key": "B",
+          "text": "Monetary value of a treatment"
+        },
+        {
+          "key": "C",
+          "text": "Natural health units of an intervention"
+        },
+        {
+          "key": "D",
+          "text": "Safety profile of a drug"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. A preference-based measure of health state",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 19,
+      "number": 19
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "The main goal of pharmacoeconomics is to...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "assess quality control of drugs"
+        },
+        {
+          "key": "B",
+          "text": "improve clinical efficacy"
+        },
+        {
+          "key": "C",
+          "text": "maximize value of health interventions"
+        },
+        {
+          "key": "D",
+          "text": "reduce drug prices"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. maximize value of health interventions",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 20,
+      "number": 20
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which type of cost includes nursing time and laboratory tests?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Direct medical cost"
+        },
+        {
+          "key": "B",
+          "text": "Indirect cost"
+        },
+        {
+          "key": "C",
+          "text": "Intangible cost"
+        },
+        {
+          "key": "D",
+          "text": "Opportunity cost"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Direct medical cost",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 21,
+      "number": 21
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which outcome is NOT usually measured in Cost-Effectiveness Analysis?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Blood pressure reduction"
+        },
+        {
+          "key": "B",
+          "text": "Cost per cure"
+        },
+        {
+          "key": "C",
+          "text": "Life-years gained"
+        },
+        {
+          "key": "D",
+          "text": "Monetary value of benefit"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. Monetary value of benefit",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 22,
+      "number": 22
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which tool helps assess economic value in settings where utilities are important?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cost-Minimization"
+        },
+        {
+          "key": "B",
+          "text": "Cost-Benefit"
+        },
+        {
+          "key": "C",
+          "text": "Cost-Utility"
+        },
+        {
+          "key": "D",
+          "text": "Budget Impact Analysis"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Cost-Utility",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 23,
+      "number": 23
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "The opportunity cost is...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "a sunk cost"
+        },
+        {
+          "key": "B",
+          "text": "the money already spent"
+        },
+        {
+          "key": "C",
+          "text": "the value of the next best alternative"
+        },
+        {
+          "key": "D",
+          "text": "direct out-of-pocket payment"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. the value of the next best alternative",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 24,
+      "number": 24
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "A QALY of 0.8 over 10 years implies...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "8 years of full health"
+        },
+        {
+          "key": "B",
+          "text": "0.8 years of poor health"
+        },
+        {
+          "key": "C",
+          "text": "10 years of disability"
+        },
+        {
+          "key": "D",
+          "text": "0.8 life-years saved"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. 8 years of full health\nWorking: QALY = Utility × Years = 0.8 × 10 = 8 QALYs, which is equivalent in value to 8 years lived in full health.",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 25,
+      "number": 25
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Sensitivity analysis is used to...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "eliminate poor outcomes"
+        },
+        {
+          "key": "B",
+          "text": "estimate cost-effectiveness"
+        },
+        {
+          "key": "C",
+          "text": "identify the cheapest intervention"
+        },
+        {
+          "key": "D",
+          "text": "test robustness of model assumptions"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. test robustness of model assumptions",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 26,
+      "number": 26
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "A real-world application of pharmacoeconomics includes...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "designing tablets"
+        },
+        {
+          "key": "B",
+          "text": "determining legal liability"
+        },
+        {
+          "key": "C",
+          "text": "formulary decision-making"
+        },
+        {
+          "key": "D",
+          "text": "setting retail prices for drugs"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. formulary decision-making",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 27,
+      "number": 27
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "What is the first step in a pharmacoeconomic evaluation?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Assigning utilities"
+        },
+        {
+          "key": "B",
+          "text": "Choosing the outcome"
+        },
+        {
+          "key": "C",
+          "text": "Defining the problem and perspective"
+        },
+        {
+          "key": "D",
+          "text": "Selecting data sources"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Defining the problem and perspective",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 28,
+      "number": 28
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Which of the following is a direct non-medical cost?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Drug cost"
+        },
+        {
+          "key": "B",
+          "text": "Nursing time"
+        },
+        {
+          "key": "C",
+          "text": "Physiotherapy"
+        },
+        {
+          "key": "D",
+          "text": "Transport to clinic"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. Transport to clinic",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 29,
+      "number": 29
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "A program reduces hospital admissions, saving ₵20,000 annually. If implementation costs ₵8,000, what is the net saving?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵8,000"
+        },
+        {
+          "key": "B",
+          "text": "₵12,000"
+        },
+        {
+          "key": "C",
+          "text": "₵28,000"
+        },
+        {
+          "key": "D",
+          "text": "₵20,000"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. ₵12,000\nWorking: Net saving = Savings − Implementation cost = ₵20,000 − ₵8,000 = ₵12,000",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 30,
+      "number": 30
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "A new therapy costs ₵10,000 and produces 5 QALYs. What is the cost-effectiveness ratio?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵1,000/QALY"
+        },
+        {
+          "key": "B",
+          "text": "₵2,000/QALY"
+        },
+        {
+          "key": "C",
+          "text": "₵5,000/QALY"
+        },
+        {
+          "key": "D",
+          "text": "₵10,000/QALY"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. ₵2,000/QALY\nWorking: Cost-effectiveness ratio = Cost ÷ QALYs = ₵10,000 ÷ 5 = ₵2,000/QALY",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 31,
+      "number": 31
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Patient A receives treatment resulting in 4 QALYs. The utility score was 0.5. How many years did the patient live?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "6"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. 8\nWorking: Years = QALYs ÷ Utility = 4 ÷ 0.5 = 8 years",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 32,
+      "number": 32
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Drug A costs ₵1,200 and produces 1.5 QALYs. Drug B costs ₵1,800 and produces 2 QALYs. What is the ICER?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵300/QALY"
+        },
+        {
+          "key": "B",
+          "text": "₵600/QALY"
+        },
+        {
+          "key": "C",
+          "text": "₵800/QALY"
+        },
+        {
+          "key": "D",
+          "text": "₵1,200/QALY"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. ₵1,200/QALY\nWorking: ICER = (Cost B − Cost A) ÷ (QALY B − QALY A) = (1,800 − 1,200) ÷ (2 − 1.5) = 600 ÷ 0.5 = ₵1,200/QALY",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 33,
+      "number": 33
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "If a drug reduces 3 sick days per month and each sick day costs ₵500 in lost wages, what is the annual indirect saving?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵50"
+        },
+        {
+          "key": "B",
+          "text": "₵1,500"
+        },
+        {
+          "key": "C",
+          "text": "₵6,000"
+        },
+        {
+          "key": "D",
+          "text": "₵18,000"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. ₵18,000\nWorking: Annual saving = 3 days × ₵500 × 12 months = ₵18,000",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 34,
+      "number": 34
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "A new drug increases survival by 1.5 years with a utility of 0.7. What is the total QALY gained?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "1.0"
+        },
+        {
+          "key": "B",
+          "text": "1.05"
+        },
+        {
+          "key": "C",
+          "text": "1.2"
+        },
+        {
+          "key": "D",
+          "text": "2.14"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. 1.05\nWorking: QALY gained = Years × Utility = 1.5 × 0.7 = 1.05",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 35,
+      "number": 35
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "In a CBA study, Drug A saves ₵700 in hospital costs but costs ₵400. What is the benefit-cost ratio?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "7/4"
+        },
+        {
+          "key": "B",
+          "text": "4/7"
+        },
+        {
+          "key": "C",
+          "text": "300"
+        },
+        {
+          "key": "D",
+          "text": "-300"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. 7/4\nWorking: Benefit-cost ratio = Benefit ÷ Cost = 700 ÷ 400 = 7/4 (1.75)",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 36,
+      "number": 36
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "A new antihypertensive adds 0.6 QALY at an incremental cost of ₵900. ICER is...",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵1,500/QALY"
+        },
+        {
+          "key": "B",
+          "text": "₵540/QALY"
+        },
+        {
+          "key": "C",
+          "text": "₵900/QALY"
+        },
+        {
+          "key": "D",
+          "text": "₵600/QALY"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. ₵1,500/QALY\nWorking: ICER = Incremental cost ÷ Incremental QALY = 900 ÷ 0.6 = ₵1,500/QALY",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 37,
+      "number": 37
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Calculate the total direct cost if a treatment involves: physician visits (₵200), laboratory tests (₵150), and medication (₵100).",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵250"
+        },
+        {
+          "key": "B",
+          "text": "₵350"
+        },
+        {
+          "key": "C",
+          "text": "₵450"
+        },
+        {
+          "key": "D",
+          "text": "₵500"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. ₵450\nWorking: Total direct cost = 200 + 150 + 100 = ₵450",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 38,
+      "number": 38
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "Drug A costs ₵100 and leads to 0.5 QALYs. What is the cost per QALY?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵50"
+        },
+        {
+          "key": "B",
+          "text": "₵100"
+        },
+        {
+          "key": "C",
+          "text": "₵200"
+        },
+        {
+          "key": "D",
+          "text": "₵150"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. ₵200\nWorking: Cost per QALY = Cost ÷ QALYs = 100 ÷ 0.5 = ₵200",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 39,
+      "number": 39
+    },
+    {
+      "section": "CORE",
+      "sectionTitle": "Core Pharmacoeconomics",
+      "type": "multiple_choice",
+      "prompt": "If Drug X costs ₵300 and Drug Y costs ₵400 with the same therapeutic outcome, what is the cost saving using Drug X?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "₵100"
+        },
+        {
+          "key": "B",
+          "text": "₵200"
+        },
+        {
+          "key": "C",
+          "text": "₵300"
+        },
+        {
+          "key": "D",
+          "text": "₵400"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. ₵100\nWorking: Cost saving = ₵400 − ₵300 = ₵100",
+      "source": "Pharmacoeconomics_Answers.docx",
+      "sourceQuestionNumber": 40,
+      "number": 40
+    },
+    {
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "Pharmacoeconomics is solely concerned with reducing pharmaceutical expenditure BECAUSE the primary role of a pharmacoeconomist is to cut costs and save money for the health system.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "First statement true, second statement false"
+        },
+        {
+          "key": "B",
+          "text": "Both statements are true, but the second statement does NOT explain the first"
+        },
+        {
+          "key": "C",
+          "text": "First statement false, second statement true"
+        },
+        {
+          "key": "D",
+          "text": "Both statements are false"
+        },
+        {
+          "key": "E",
+          "text": "Both statements are true, and the second statement is a logical explanation of the first"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. Both statements are false. The pharmacoeconomist's goal is to maximise benefits for a given investment, not merely cut costs.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 1,
+      "number": 41
+    },
+    {
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "The societal perspective is the broadest perspective in pharmacoeconomic analysis BECAUSE it considers all costs and benefits regardless of who bears them, including direct medical, direct non-medical, and indirect costs.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "First statement true, second statement false"
+        },
+        {
+          "key": "B",
+          "text": "Both statements are true, but the second statement does NOT explain the first"
+        },
+        {
+          "key": "C",
+          "text": "First statement false, second statement true"
+        },
+        {
+          "key": "D",
+          "text": "Both statements are false"
+        },
+        {
+          "key": "E",
+          "text": "Both statements are true, and the second statement is a logical explanation of the first"
+        }
+      ],
+      "answer": "E",
+      "expected": "Answer: E. Both statements are true, and the second is a logical explanation of the first.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 5,
+      "number": 42
+    },
+    {
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "A QALY gained is mathematically equivalent to a DALY averted in practical pharmacoeconomic usage BECAUSE DALYs and QALYs have identical directional weighting and are interchangeable in any analysis.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "First statement true, second statement false"
+        },
+        {
+          "key": "B",
+          "text": "Both statements are true, but the second statement does NOT explain the first"
+        },
+        {
+          "key": "C",
+          "text": "First statement false, second statement true"
+        },
+        {
+          "key": "D",
+          "text": "Both statements are false"
+        },
+        {
+          "key": "E",
+          "text": "Both statements are true, and the second statement is a logical explanation of the first"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. The popular saying that 1 DALY averted ≈ 1 QALY gained is broadly accepted (first statement true), but the second statement is false: their directional weighting differs, so they are not simply interchangeable.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 9,
+      "number": 43
+    },
+    {
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "In pharmacoeconomics, indirect costs refer exclusively to costs outside the healthcare sector such as productivity losses BECAUSE all costs incurred within the health sector are invariably classified as direct costs.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "First statement true, second statement false"
+        },
+        {
+          "key": "B",
+          "text": "Both statements are true, but the second statement does NOT explain the first"
+        },
+        {
+          "key": "C",
+          "text": "First statement false, second statement true"
+        },
+        {
+          "key": "D",
+          "text": "Both statements are false"
+        },
+        {
+          "key": "E",
+          "text": "Both statements are true, and the second statement is a logical explanation of the first"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. The first statement is an oversimplification but broadly acceptable for out-of-sector indirect costs. The second is false: indirect costs can occur within the health sector (e.g., cost of care during life years gained).",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 12,
+      "number": 44
+    },
+    {
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "Probabilistic sensitivity analysis (PSA) is superior to one-way sensitivity analysis for characterising overall model uncertainty BECAUSE PSA simultaneously varies all parameters using probability distributions, allowing full propagation of uncertainty through the model.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "First statement true, second statement false"
+        },
+        {
+          "key": "B",
+          "text": "Both statements are true, but the second statement does NOT explain the first"
+        },
+        {
+          "key": "C",
+          "text": "First statement false, second statement true"
+        },
+        {
+          "key": "D",
+          "text": "Both statements are false"
+        },
+        {
+          "key": "E",
+          "text": "Both statements are true, and the second statement is a logical explanation of the first"
+        }
+      ],
+      "answer": "E",
+      "expected": "Answer: E. Both statements are true, and the second is a logical explanation of the first.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 16,
+      "number": 45
+    },
+    {
+      "section": "AR",
+      "sectionTitle": "Assertion & Reason",
+      "type": "assertion_reason",
+      "prompt": "A Markov model is more suitable than a simple decision tree for modelling chronic diseases with recurrent events BECAUSE Markov models allow patients to transition between health states repeatedly over multiple cycles, while decision trees accommodate only single-pathway, non-recurring transitions.",
+      "choices": [
+        {
+          "key": "A",
+          "text": "First statement true, second statement false"
+        },
+        {
+          "key": "B",
+          "text": "Both statements are true, but the second statement does NOT explain the first"
+        },
+        {
+          "key": "C",
+          "text": "First statement false, second statement true"
+        },
+        {
+          "key": "D",
+          "text": "Both statements are false"
+        },
+        {
+          "key": "E",
+          "text": "Both statements are true, and the second statement is a logical explanation of the first"
+        }
+      ],
+      "answer": "E",
+      "expected": "Answer: E. Both statements are true, and the second is a logical explanation of the first.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 20,
+      "number": 46
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "According to the ECHO model, which of the following best describes 'clinical intermediaries'?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Non-clinical factors that affect the availability or use of treatment alternatives"
+        },
+        {
+          "key": "B",
+          "text": "Total cost of medical care balanced against clinical or humanistic outcomes"
+        },
+        {
+          "key": "C",
+          "text": "Physical and biological status measurements of a patient used to infer the degree of disease"
+        },
+        {
+          "key": "D",
+          "text": "Patient's self-assessment of the impact of treatment on their quality of life"
+        },
+        {
+          "key": "E",
+          "text": "Medical events that occur as a result of disease or treatment"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 21,
+      "number": 47
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "A woman with breast cancer has a utility score of 0.5 for 3 years before treatment and 0.9 for 4 years after treatment. What is the total QALY gain from treatment?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "5.1 QALYs"
+        },
+        {
+          "key": "B",
+          "text": "3.6 QALYs"
+        },
+        {
+          "key": "C",
+          "text": "1.5 QALYs"
+        },
+        {
+          "key": "D",
+          "text": "2.1 QALYs"
+        },
+        {
+          "key": "E",
+          "text": "0.4 QALYs"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D. Before: 0.5 × 3 = 1.5; After: 0.9 × 4 = 3.6; Gain = 3.6 − 1.5 = 2.1",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 25,
+      "number": 48
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "A patient diagnosed with severe Parkinson's disease at age 56 years has a life expectancy of 70 years. If the maximum years the patient is willing to trade off for a cure is 7 years, what is the TTO-derived utility value?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "0.75"
+        },
+        {
+          "key": "B",
+          "text": "0.80"
+        },
+        {
+          "key": "C",
+          "text": "0.85"
+        },
+        {
+          "key": "D",
+          "text": "0.95"
+        },
+        {
+          "key": "E",
+          "text": "0.90"
+        }
+      ],
+      "answer": "E",
+      "expected": "Answer: E. Utility = (70 − 7) ÷ 70 = 63/70 = 0.90",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 28,
+      "number": 49
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "What does CHEERS stand for in the context of health economic reporting?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cost and Health Estimation Evidence Review Standards"
+        },
+        {
+          "key": "B",
+          "text": "Clinical Health Economics Evidence Reporting System"
+        },
+        {
+          "key": "C",
+          "text": "Consolidated Health Economics Evaluation Report Standards"
+        },
+        {
+          "key": "D",
+          "text": "Comprehensive Health Evaluation and Evidence Reporting Standards"
+        },
+        {
+          "key": "E",
+          "text": "Cost-Effectiveness and Health Equity Reporting Standards"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 32,
+      "number": 50
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "In pharmacoeconomic evaluations, how does the analytical horizon (AH) typically relate to the time frame (TF)?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "AH is always shorter than TF because outcomes are measured at study end"
+        },
+        {
+          "key": "B",
+          "text": "AH and TF are interchangeable terms referring to the same duration"
+        },
+        {
+          "key": "C",
+          "text": "AH is the period of intervention; TF is the period over which outcomes are considered"
+        },
+        {
+          "key": "D",
+          "text": "AH is always equal to TF in chronic disease evaluations"
+        },
+        {
+          "key": "E",
+          "text": "AH is the period over which costs and benefits are considered, and it is often longer than TF"
+        }
+      ],
+      "answer": "E",
+      "expected": "Answer: E",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 35,
+      "number": 51
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "Which of the following CORRECTLY defines 'intangible costs' in pharmacoeconomics?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Costs of informal healthcare outside the formal health sector"
+        },
+        {
+          "key": "B",
+          "text": "Productivity losses resulting from illness or death"
+        },
+        {
+          "key": "C",
+          "text": "Costs of prevention, diagnosis, and pharmacotherapy within the healthcare sector"
+        },
+        {
+          "key": "D",
+          "text": "Costs assigned to the amount of suffering caused by disease or a healthcare intervention"
+        },
+        {
+          "key": "E",
+          "text": "The discounted present value of all future healthcare expenditures"
+        }
+      ],
+      "answer": "D",
+      "expected": "Answer: D",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 39,
+      "number": 52
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "Which type of economic evaluation reports all costs and outcomes in a disaggregated manner and leaves the synthesis and weighting of outcomes entirely to decision-makers?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "Cost-utility analysis"
+        },
+        {
+          "key": "B",
+          "text": "Cost-benefit analysis"
+        },
+        {
+          "key": "C",
+          "text": "Cost-minimisation analysis"
+        },
+        {
+          "key": "D",
+          "text": "Cost-effectiveness analysis"
+        },
+        {
+          "key": "E",
+          "text": "Cost-consequence analysis"
+        }
+      ],
+      "answer": "E",
+      "expected": "Answer: E",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 43,
+      "number": 53
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "The present value formula in pharmacoeconomics is expressed as Cp = Cf ÷ (1 + r)ⁿ. If Cf = GHS 2,000, r = 10%, and n = 5 years, what is the present value?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "GHS 1,818.2"
+        },
+        {
+          "key": "B",
+          "text": "GHS 1,000.0"
+        },
+        {
+          "key": "C",
+          "text": "GHS 1,241.8"
+        },
+        {
+          "key": "D",
+          "text": "GHS 1,652.9"
+        },
+        {
+          "key": "E",
+          "text": "GHS 1,420.5"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. PV = 2,000 ÷ (1.10)⁵ = 2,000 ÷ 1.6105 ≈ GHS 1,241.8",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 46,
+      "number": 54
+    },
+    {
+      "section": "MCQ",
+      "sectionTitle": "Multiple Choice",
+      "type": "multiple_choice",
+      "prompt": "In pharmacoeconomic modelling, 'tunnel states' in a Markov model are used to address which specific limitation of standard Markov models?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "They allow patients to remain in the death state permanently"
+        },
+        {
+          "key": "B",
+          "text": "They enable inclusion of more than three health states in the model"
+        },
+        {
+          "key": "C",
+          "text": "They permit patients to occupy more than one health state simultaneously"
+        },
+        {
+          "key": "D",
+          "text": "They allow the model to run without specifying transition probabilities"
+        },
+        {
+          "key": "E",
+          "text": "They enable the time spent in a state to influence the probability of transitioning out of it"
+        }
+      ],
+      "answer": "E",
+      "expected": "Answer: E",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 50,
+      "number": 55
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following are classified as DIRECT NON-MEDICAL costs in pharmacoeconomics?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II and IV only"
+        },
+        {
+          "key": "B",
+          "text": "I, II, IV and V"
+        },
+        {
+          "key": "C",
+          "text": "III and V only"
+        },
+        {
+          "key": "D",
+          "text": "I, III and IV"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Direct non-medical costs are outside the healthcare sector: travel, patient time, and informal healthcare. Judicial costs are indirect non-medical costs; pharmacotherapy is a direct medical cost.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 51,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Travel expenses to hospital"
+        },
+        {
+          "number": "II",
+          "text": "Patient's time"
+        },
+        {
+          "number": "III",
+          "text": "Cost of pharmacotherapy"
+        },
+        {
+          "number": "IV",
+          "text": "Cost of informal healthcare"
+        },
+        {
+          "number": "V",
+          "text": "Judicial costs"
+        }
+      ],
+      "number": 56
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Based on the health domain table presented in the slides, which domains are covered by BOTH the EQ-5D AND the SF-36?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I and III only"
+        },
+        {
+          "key": "B",
+          "text": "I, II and III"
+        },
+        {
+          "key": "C",
+          "text": "I, III, IV and V"
+        },
+        {
+          "key": "D",
+          "text": "III and IV only"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Cognitive function (II) is NOT a domain of the EQ-5D according to the domain table in the slides.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 55,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Physical function"
+        },
+        {
+          "number": "II",
+          "text": "Cognitive function"
+        },
+        {
+          "number": "III",
+          "text": "Pain"
+        },
+        {
+          "number": "IV",
+          "text": "Psychological function"
+        },
+        {
+          "number": "V",
+          "text": "Social activity"
+        }
+      ],
+      "number": 57
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following statements about the human capital method of estimating indirect costs are CORRECT?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II and V"
+        },
+        {
+          "key": "B",
+          "text": "I and II only"
+        },
+        {
+          "key": "C",
+          "text": "I, III and IV"
+        },
+        {
+          "key": "D",
+          "text": "II, IV and V"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Statement III is false: the human capital method typically OVERESTIMATES costs compared to the friction cost method. Statement IV describes the friction cost method, not the human capital method.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 58,
+      "statements": [
+        {
+          "number": "I",
+          "text": "It estimates the present value of an individual's future earnings"
+        },
+        {
+          "number": "II",
+          "text": "It is used to estimate productivity costs in the absence of market prices"
+        },
+        {
+          "number": "III",
+          "text": "It typically yields LOWER indirect cost estimates than the friction cost method"
+        },
+        {
+          "number": "IV",
+          "text": "It replaces the absent worker from an unemployment pool"
+        },
+        {
+          "number": "V",
+          "text": "It may overestimate true productivity costs by ignoring labour market realities"
+        }
+      ],
+      "number": 58
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following are correctly classified as FIXED costs in a pharmacoeconomic analysis?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "II and IV only"
+        },
+        {
+          "key": "B",
+          "text": "I and III only"
+        },
+        {
+          "key": "C",
+          "text": "I, III and V"
+        },
+        {
+          "key": "D",
+          "text": "II, IV and V"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Fixed costs do not vary with patient volume in the short to medium term: buildings and equipment. Physician time, medications, and medical devices are variable costs.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 61,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Hospital buildings and their maintenance"
+        },
+        {
+          "number": "II",
+          "text": "Physician consultation time per patient"
+        },
+        {
+          "number": "III",
+          "text": "Tableting machine capital cost and maintenance"
+        },
+        {
+          "number": "IV",
+          "text": "Cost of medications dispensed per patient"
+        },
+        {
+          "number": "V",
+          "text": "Medical devices used per individual patient"
+        }
+      ],
+      "number": 59
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following correctly identify types of uncertainty that must be addressed in pharmacoeconomic decision models?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II, IV and V"
+        },
+        {
+          "key": "B",
+          "text": "I and II only"
+        },
+        {
+          "key": "C",
+          "text": "I, III and IV"
+        },
+        {
+          "key": "D",
+          "text": "II, III and V"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Statement III is incorrect: uncertainty about model structure is a SOURCE of uncertainty, not certainty. Model structure uncertainty must be addressed, not assumed away.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 65,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Sampling variation (the study sample vs. the target population)"
+        },
+        {
+          "number": "II",
+          "text": "Extrapolation uncertainty (projecting beyond observed data)"
+        },
+        {
+          "number": "III",
+          "text": "Certainty about the model structure"
+        },
+        {
+          "number": "IV",
+          "text": "Generalisability (from trial settings to real-world populations)"
+        },
+        {
+          "number": "V",
+          "text": "Methodological uncertainty (choice of modelling method and evidence generation process)"
+        }
+      ],
+      "number": 60
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following are TRUE regarding the relationship between the time frame (TF) and the analytical horizon (AH) in pharmacoeconomic evaluations?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I and IV only"
+        },
+        {
+          "key": "B",
+          "text": "II, III and V"
+        },
+        {
+          "key": "C",
+          "text": "I, III, IV and V"
+        },
+        {
+          "key": "D",
+          "text": "I, II and III"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Statement II is false: AH is often LONGER than TF, not shorter.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 69,
+      "statements": [
+        {
+          "number": "I",
+          "text": "TF is the specified period during which the intervention strategies are applied"
+        },
+        {
+          "number": "II",
+          "text": "AH is always shorter than TF"
+        },
+        {
+          "number": "III",
+          "text": "AH may span an entire patient lifetime for non-communicable diseases"
+        },
+        {
+          "number": "IV",
+          "text": "AH is the period over which costs and benefits of health outcomes are considered"
+        },
+        {
+          "number": "V",
+          "text": "A longer AH than TF is particularly important when benefits extend beyond the intervention period"
+        }
+      ],
+      "number": 61
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "According to the slides, which types of pharmacoeconomic evaluation measure outcomes in MONETARY terms?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I and IV only"
+        },
+        {
+          "key": "B",
+          "text": "I, II and V"
+        },
+        {
+          "key": "C",
+          "text": "I only"
+        },
+        {
+          "key": "D",
+          "text": "I, III and IV"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "C",
+      "expected": "Answer: C. Only CBA places a monetary valuation on health outcomes. CEA uses natural units, CUA uses QALYs/DALYs, CMA assumes equivalent outcomes, and CCA reports outcomes without monetary conversion.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 72,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Cost-benefit analysis (CBA)"
+        },
+        {
+          "number": "II",
+          "text": "Cost-effectiveness analysis (CEA)"
+        },
+        {
+          "number": "III",
+          "text": "Cost-utility analysis (CUA)"
+        },
+        {
+          "number": "IV",
+          "text": "Cost-minimisation analysis (CMA)"
+        },
+        {
+          "number": "V",
+          "text": "Cost-consequence analysis (CCA)"
+        }
+      ],
+      "number": 62
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "A pharmacoeconomic analysis is conducted from the PAYER (NHIS) perspective. Which of the following costs would be INCLUDED?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II and V"
+        },
+        {
+          "key": "B",
+          "text": "I and II only"
+        },
+        {
+          "key": "C",
+          "text": "I, III and V"
+        },
+        {
+          "key": "D",
+          "text": "II, III and IV"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. From the payer perspective only costs borne by the NHIS are included. Patient transport (III) and productivity losses (IV) fall outside the payer's scope.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 75,
+      "statements": [
+        {
+          "number": "I",
+          "text": "NHIS reimbursements for inpatient hospital care"
+        },
+        {
+          "number": "II",
+          "text": "Cost of medications reimbursed by the NHIS"
+        },
+        {
+          "number": "III",
+          "text": "Patient's out-of-pocket costs for transport to hospital"
+        },
+        {
+          "number": "IV",
+          "text": "Productivity losses due to sick leave"
+        },
+        {
+          "number": "V",
+          "text": "Cost of healthcare services covered by NHIS claims"
+        }
+      ],
+      "number": 63
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following statements about the Ghana NHIS medicine code 'AMLODITA2' are CORRECT?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II, III and IV"
+        },
+        {
+          "key": "B",
+          "text": "I and IV only"
+        },
+        {
+          "key": "C",
+          "text": "I, III and V"
+        },
+        {
+          "key": "D",
+          "text": "II, IV and V"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Statement V is false: AMLODITA1 is the LOWER strength (5 mg); AMLODITA2 is the higher strength (10 mg).",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 79,
+      "statements": [
+        {
+          "number": "I",
+          "text": "The first six characters 'AMLODI' represent the generic name prefix"
+        },
+        {
+          "number": "II",
+          "text": "'TA' represents the tablet formulation"
+        },
+        {
+          "number": "III",
+          "text": "The suffix '2' indicates the second (higher) strength in ascending order"
+        },
+        {
+          "number": "IV",
+          "text": "The code contains nine alphanumeric characters in total"
+        },
+        {
+          "number": "V",
+          "text": "AMLODITA1 corresponds to Amlodipine 10 mg Tablet"
+        }
+      ],
+      "number": 64
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following are TRUE about survival analysis in pharmacoeconomics?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I and III only"
+        },
+        {
+          "key": "B",
+          "text": "I, III, IV and V"
+        },
+        {
+          "key": "C",
+          "text": "II, III and V"
+        },
+        {
+          "key": "D",
+          "text": "I, II and IV"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Statement II is false: the slides state 'one or more outcomes' can serve as endpoints, and major clinical events — not only death — are valid endpoints.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 83,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Survival analysis observes one or more outcomes in a population of interest over time"
+        },
+        {
+          "number": "II",
+          "text": "Death is the ONLY valid endpoint in pharmacoeconomic survival analysis"
+        },
+        {
+          "number": "III",
+          "text": "The Kaplan-Meier Survival Analysis (KMSA) is an example cited in the slides"
+        },
+        {
+          "number": "IV",
+          "text": "Survival analysis is increasingly being used in pharmacoeconomic evaluations"
+        },
+        {
+          "number": "V",
+          "text": "Major clinical events (e.g., stroke, MI) can also serve as endpoints"
+        }
+      ],
+      "number": 65
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following are CORRECT interpretations of the ICER in relation to the ceiling ratio (Rc) / willingness-to-pay threshold?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II and V"
+        },
+        {
+          "key": "B",
+          "text": "I, IV and V"
+        },
+        {
+          "key": "C",
+          "text": "II, III and IV"
+        },
+        {
+          "key": "D",
+          "text": "I and IV only"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Statement II is too absolute (contextual and political factors may still permit adoption above the threshold). Statement III is false: the Rc is country-specific, not a universal figure.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 86,
+      "statements": [
+        {
+          "number": "I",
+          "text": "An ICER below the Rc indicates the intervention is likely cost-effective"
+        },
+        {
+          "number": "II",
+          "text": "An ICER above the Rc automatically means the intervention must be rejected in all circumstances"
+        },
+        {
+          "number": "III",
+          "text": "The Rc is universally standardised at USD 50,000 per QALY across all countries"
+        },
+        {
+          "number": "IV",
+          "text": "Richer countries generally have higher Rc/WTP compared to poorer countries"
+        },
+        {
+          "number": "V",
+          "text": "The WHO advises that for low- and middle-income countries, Rc = 3 × the country's GDP"
+        }
+      ],
+      "number": 66
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following are TRUE regarding the concept and application of discounting in pharmacoeconomic evaluations?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II and V only"
+        },
+        {
+          "key": "B",
+          "text": "I, II, IV and V"
+        },
+        {
+          "key": "C",
+          "text": "I, III and IV"
+        },
+        {
+          "key": "D",
+          "text": "II, III and V"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Statement III is false: effects are typically discounted at the SAME rate as costs; applying a higher rate to effects is not standard practice and is methodologically unjustified.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 89,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Discounting adjusts future costs and outcomes to their present value"
+        },
+        {
+          "number": "II",
+          "text": "The discount rate reflects society's time preference for receiving health benefits sooner"
+        },
+        {
+          "number": "III",
+          "text": "Effects (health outcomes) should always be discounted at a HIGHER rate than costs"
+        },
+        {
+          "number": "IV",
+          "text": "Intergenerational equity concerns the fair treatment of future generations relative to current ones"
+        },
+        {
+          "number": "V",
+          "text": "A typical discount rate applied in pharmacoeconomic evaluations is 3%–5%"
+        }
+      ],
+      "number": 67
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following are correctly identified as INDIRECT NON-MEDICAL costs in pharmacoeconomics?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I and II only"
+        },
+        {
+          "key": "B",
+          "text": "I, II and III"
+        },
+        {
+          "key": "C",
+          "text": "II, IV and V"
+        },
+        {
+          "key": "D",
+          "text": "I, III and V"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Statement IV (prevention costs within the healthcare sector) is a direct medical cost. Statement V (informal healthcare) is a direct non-medical cost.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 93,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Productivity losses"
+        },
+        {
+          "number": "II",
+          "text": "Judicial costs"
+        },
+        {
+          "number": "III",
+          "text": "Costs of specialised schooling"
+        },
+        {
+          "number": "IV",
+          "text": "Costs of disease prevention within the healthcare sector"
+        },
+        {
+          "number": "V",
+          "text": "Costs of informal healthcare"
+        }
+      ],
+      "number": 68
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following appropriately describe the applications of QoL/HRQoL measurements in healthcare as presented in the slides?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II, III and V"
+        },
+        {
+          "key": "B",
+          "text": "I and III only"
+        },
+        {
+          "key": "C",
+          "text": "I, II and V only"
+        },
+        {
+          "key": "D",
+          "text": "II, IV and V"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "A",
+      "expected": "Answer: A. Statement IV is not a recognised application in the slides. Replacing clinical endpoints with QoL scores in regulatory submissions is not a standard or accepted use presented in the course.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 97,
+      "statements": [
+        {
+          "number": "I",
+          "text": "Evaluation of treatment impact in clinical trials"
+        },
+        {
+          "number": "II",
+          "text": "Population surveillance to assess the health of populations"
+        },
+        {
+          "number": "III",
+          "text": "Planning healthcare programmes and setting priorities"
+        },
+        {
+          "number": "IV",
+          "text": "Replacing clinical endpoint data in regulatory drug submissions"
+        },
+        {
+          "number": "V",
+          "text": "Informing economic evaluations by incorporating health state utilities"
+        }
+      ],
+      "number": 69
+    },
+    {
+      "section": "MC",
+      "sectionTitle": "Multiple Completion",
+      "type": "multiple_completion",
+      "prompt": "Which of the following correctly characterise the SOCIETAL PERSPECTIVE as the broadest perspective in pharmacoeconomic analysis?",
+      "choices": [
+        {
+          "key": "A",
+          "text": "I, II and IV only"
+        },
+        {
+          "key": "B",
+          "text": "I, II, IV and V"
+        },
+        {
+          "key": "C",
+          "text": "I, III and V"
+        },
+        {
+          "key": "D",
+          "text": "II, III and IV"
+        },
+        {
+          "key": "E",
+          "text": "All of the above"
+        }
+      ],
+      "answer": "B",
+      "expected": "Answer: B. Statement III describes the PAYER (NHIS) perspective, not the societal perspective. The societal perspective encompasses ALL costs regardless of who bears them.",
+      "source": "PHM507_100_Questions_v2.docx",
+      "sourceQuestionNumber": 100,
+      "statements": [
+        {
+          "number": "I",
+          "text": "It includes both direct medical and direct non-medical costs"
+        },
+        {
+          "number": "II",
+          "text": "It includes indirect costs such as productivity losses"
+        },
+        {
+          "number": "III",
+          "text": "It considers only costs borne by the national health insurer (NHIS)"
+        },
+        {
+          "number": "IV",
+          "text": "It is considered the most comprehensive perspective in pharmacoeconomics"
+        },
+        {
+          "number": "V",
+          "text": "It can include intangible costs such as pain and suffering"
+        }
+      ],
+      "number": 70
+    }
+  ],
+  "sampledSourceQuestionNumbers": [
+    1,
+    5,
+    9,
+    12,
+    16,
+    20,
+    21,
+    25,
+    28,
+    32,
+    35,
+    39,
+    43,
+    46,
+    50,
+    51,
+    55,
+    58,
+    61,
+    65,
+    69,
+    72,
+    75,
+    79,
+    83,
+    86,
+    89,
+    93,
+    97,
+    100
+  ]
+}
